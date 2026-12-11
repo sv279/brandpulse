@@ -201,7 +201,16 @@
       gs(2, '🗳️', 'Vote in 5 seconds', 'Compare logos, products, game icons and slogans. Every honest vote earns Coins, and live brand campaigns pay even more.') +
       gs(3, '🏆', 'Check back in 2-3 hours', 'The tournament closes once enough votes are in. We email you, or you visit again to see the result and claim your bonus.') +
       gs(4, '🎁', 'Redeem your way', 'Weekly Prize Draw, or PayPal, Amazon and a virtual Visa.') +
-      '</div><div class="gcta"><a class="btn" href="#signup">Create Free Account →</a></div></section>' + voteTypes() + fairSection() + moreHome() + '</div>' + siteFooter());
+      '</div><div class="gcta"><a class="btn" href="#signup">Create Free Account →</a></div></section>' + testiSection() + voteTypes() + fairSection() + moreHome() + '</div>' + siteFooter());
+  }
+  /* ---------- Landing: sample player quotes (illustrative for the prototype, to be replaced by real, consented reviews before launch) ---------- */
+  function testiSection() {
+    const q = (n, c, lv, tx) => '<div class="xcard" style="text-align:left"><div style="color:#f59e0b;letter-spacing:2px">★★★★★</div><p style="margin:6px 0 10px;font-size:15px">“' + tx + '”</p><div class="small"><b>' + n + '</b> · ' + flag(c) + ' · <span class="muted">' + lv + '</span></div></div>';
+    return '<section class="expect"><h2>Players love it</h2><p class="muted xsub">Short votes, real brands, real rewards.</p><div class="xgrid">' +
+      q('Marta', 'BR', 'Senior', 'I love it, it feels like a game. I vote on my coffee break, and I get to see brands before everyone else.') +
+      q('Jonas', 'DE', 'Junior', 'Five seconds per vote and I actually learn which logos and ads work. My Coins keep growing every day.') +
+      q('Priya', 'IN', 'Senior', 'The special invitations are the best part. Great way to earn a little extra while having fun.') +
+      '</div><p class="small muted center">Sample quotes for the prototype. Real reviews will replace them after launch.</p></section>';
   }
   /* ---------- Landing: what you can vote on (matches the 4 Dashboard categories + sponsored campaigns) ---------- */
   function voteTypes() {
