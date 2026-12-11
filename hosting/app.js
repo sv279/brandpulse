@@ -212,7 +212,7 @@
       c('🎮', 'Game Icons & App Art', 'Same game, different icons and screenshots: which makes you download?', '3 tests · up to +75 Coins') +
       c('💬', 'Names, Domains & Headlines', 'Which business name, domain or headline would you pick?', '3 tests · up to +75 Coins') +
       c('📣', 'Display Ads & YouTube', 'Same offer, different ads and YouTube thumbnails: which gets your click?', '3 tests · up to +75 Coins') +
-      '</div><div class="vtspons">🏢 <b>Live sponsored brand campaigns</b> from the business portal pay 300 to 400 Coins per vote.</div></section>';
+      '</div><div class="vtspons">🏢 <b>Live sponsored brand campaigns</b> from the business portal pay 200 to 300 Coins per vote.</div></section>';
   }
   /* ---------- Shared sections: reviewer expectations, FAQ, About page ---------- */
   function expectSection() {
@@ -687,7 +687,7 @@
   }
   function viewLevels() {
     const d = user.data, li = lvlIdx(), xp = d.xpTotal || 0;
-    const steps = [['☀️', 'Check in every day', 'Keeps your streak alive and pays +50 Coins'], ['🧪', 'Vote in the Brand Lab', 'Test votes pay +15 Coins each, plus a finish bonus. Live brand campaigns pay 300 to 400 Coins per vote'], ['🏆', 'Pick a tournament finalist', '+50 Coins now, and a bonus when the result is revealed'], ['🎁', 'Check in and finish 3 of 5 test categories', 'Opens the Daily Chest for +250 Coins']];
+    const steps = [['☀️', 'Check in every day', 'Keeps your streak alive and pays +50 Coins'], ['🧪', 'Vote in the Brand Lab', 'Test votes pay +15 Coins each, plus a finish bonus. Live brand campaigns pay 200 to 300 Coins per vote'], ['🏆', 'Pick a tournament finalist', '+50 Coins now, and a bonus when the result is revealed'], ['🎁', 'Check in and finish 3 of 5 test categories', 'Opens the Daily Chest for +250 Coins']];
     const cards = LEVELS.map((l, i) => {
       const p = lvlProgress(i), state = i < li ? 'done' : i === li ? 'now' : 'next';
       const days = i ? Math.max(1, Math.ceil(Math.max(0, l.xp - xp) / DAILY_EST)) : 0;
@@ -1336,9 +1336,9 @@
     { id: 'm11', ind: 'Space Game Art Style', q: 'Which visual style would you prefer for a mobile space shooter?', opts: [pSpace('real'), pSpace('neon'), pSpace('cartoon')], caps: ['Realistic dark space', 'Neon outline', 'Bright cartoon'], base: [24, 52, 24], tags: ['Fits The Genre', 'Easy To Read', 'More Appealing'],
       w: 'Neon outlines are readable on small screens and give the game a clear identity.', l: 'Realistic space is moody but dark and busy, and the cartoon look suits casual players more.', tip: 'Go neon for the listing and test cartoon as an ad variant for casual players.' }
   ];
-  /* coins rotate every day: each category pays 10, 15 or 20 per vote (plus 5 per test for finishing); a live brand test pays 300 to 400 */
+  /* coins rotate every day: each category pays 10, 15 or 20 per vote (plus 5 per test for finishing); a live brand test pays 200 to 300 */
   const votePts = k => [15, 20, 10][(dayIdx() + ['logo', 'shop', 'ads', 'game', 'slogan'].indexOf(k)) % 3];
-  function brandPts() { const b = brandTests().slice(-1)[0]; return b ? 300 + ((String(b.brand).length + String(b.q).length) % 5) * 25 : 300; }
+  function brandPts() { const b = brandTests().slice(-1)[0]; return b ? 200 + ((String(b.brand).length + String(b.q).length) % 5) * 25 : 200; }
   const catN = k => duelRounds(k).filter(r => !r.check).length, catBonus = k => 5 * catN(k), catUp = k => catN(k) * (votePts(k) + 5);
   /* which tests each category shows on which day (day set = days since registration, rotating through 3 sets) */
   const DAYSETS = {
