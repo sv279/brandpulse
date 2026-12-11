@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrandPulse for Business - real human feedback across 150+ countries within hours</title>
+<meta name="description" content="BrandPulse for Business: rapid visual A/B tests and full market surveys with 1,000,000+ identity-verified reviewers across 150+ countries. Prototype with dummy data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="proto mono">Prototype · dummy data only · prices, market numbers and results are illustrative</div>
+
+<header class="nav" id="top">
+  <div class="wrap navin">
+    <a class="logo" href="#home"><span class="mark" aria-hidden="true"></span><span>BrandPulse <b>Business</b><small class="mono">150+ Markets</small></span></a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="#examples" data-nav="examples">Examples</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#industries">Industries</a>
+      <a href="#markets">Markets</a>
+      <a href="#filters">Filters</a>
+      <a href="#pricing" data-nav="pricing">Pricing</a>
+      <a href="#dash" data-nav="dash" id="dashlink" hidden>Dashboard</a>
+    </nav>
+    <div class="navr">
+      <span class="authbox" id="authbox"></span>
+      <a class="btn small" href="#free" data-nav="free">Start a free test</a>
+      <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<div id="view-examples" class="view wrap sec" hidden>
+  <p class="eyebrow">See examples</p>
+  <h2>What your results <em>look like.</em></h2>
+  <p class="muted">Pick a category to see a sample test and its result. Each one can be tried free.</p>
+  <div class="soltabs" id="extabs" role="tablist"></div>
+  <div id="expanel"></div>
+</div>
+<div id="view-free" class="view wrap sec" hidden>
+  <p class="eyebrow">Free test</p>
+  <h2>Start a free test. <em>Results within hours.</em></h2>
+  <div class="freebox" id="freeflow"></div>
+</div>
+<div id="view-pricing" class="view wrap sec" hidden>
+  <p class="eyebrow">Pricing</p>
+  <h2>Priced by <em>decision size.</em></h2>
+  <p class="muted">A small check before an ad costs little. A decision that scales across campaigns or markets deserves a bigger study. Pick the plan that matches what is at stake.</p>
+  <div class="plans">
+    <article class="plan"><h3>Pay as you go</h3><p class="muted small">Small one-off checks.</p><div class="pp"><b>$0</b><span>/mo</span></div><p class="small">Votes from $1.25 each</p>
+      <a class="btn alt2 wide" href="#free">Start a free test</a>
+      <ul><li><b>1 free test:</b> 50 random verified respondents from a market you choose, work email required</li><li>Tier 1 <b>$1.25</b> · Tier 2 <b>$0.85</b> · Tier 3 <b>$0.50</b> per vote</li><li>All Markets bundle <b>$0.75</b> per vote</li><li>Paid runs start at 100 responses</li><li>Gender and age targeting included</li></ul></article>
+    <article class="plan"><h3>Starter</h3><p class="muted small">Small businesses.</p><div class="pp"><b>$25</b><span>/mo</span></div><p class="small">$300 billed yearly</p>
+      <button type="button" class="btn alt2 wide" data-plan="Starter">Choose Starter</button>
+      <ul><li>Fast 2-option checks before you spend on ads, listings or a logo</li><li><b>40 votes</b> included every month, any market</li><li>AI summary of responses</li><li>No calls, no setup</li></ul></article>
+    <article class="plan pop"><span class="popb">Most popular</span><h3>Pro</h3><p class="muted small">Mid-size teams.</p><div class="pp"><b>$125</b><span>/mo</span></div><p class="small">$1,500 billed yearly</p>
+      <button type="button" class="btn wide" data-plan="Pro">Choose Pro</button>
+      <ul><li><b>250 votes</b> included every month, any market</li><li><b>3–4 option ranked comparisons</b> for recurring campaign testing</li><li>Higher-accuracy Senior and Elite reviewers</li><li>Country, gender and age breakdowns</li><li>Everything in Starter</li></ul></article>
+    <article class="plan"><h3>Team</h3><p class="muted small">Large organizations.</p><div class="pp"><b>$1,000</b><span>/mo</span></div><p class="small">$12,000 billed yearly</p>
+      <button type="button" class="btn alt2 wide" data-plan="Team">Choose Team</button>
+      <ul><li><b>2,400 votes</b> included every month, any market</li><li><b>Custom surveys</b> (5–20 questions) with multi-market comparison</li><li>Multi-seat team workspace</li><li>Priority support</li><li>Everything in Pro</li></ul></article>
+  </div>
+  <div class="entbar"><div><h3>Enterprise and custom studies</h3><p>For high-stakes decisions: scoped on a short call. Custom screening, multi-market coordination, strict NDAs, invoice billing, SSO and a dedicated research manager for 10,000+ response studies. Human QA review of results on request.</p></div><button type="button" class="btn" data-modal="contact">Contact sales</button></div>
+  <p class="okbar" id="plannote" hidden></p>
+  <p class="mono fine">Prototype pricing with dummy numbers. Included votes can be used in any market, and extra votes use pay-as-you-go rates. Surveys add $1.75 per respondent on top of the market rate. Audience segments other than General Panel add $0.15 to $0.40 per vote. Plans and checkout are simulated.</p>
+</div><div id="view-dash" class="view wrap sec" hidden>
+  <p class="eyebrow">Dashboard</p>
+  <h2>Your tests <em>and results.</em></h2>
+  <div id="dashbody"></div>
+</div>
+<div id="view-home" class="view">
+<section class="hero2 wrap">
+  <p class="eyebrow">A/B tests and surveys · 150+ markets · 1,000,000+ verified people</p>
+  <h1>Guessing is expensive. <em>Ask real people first.</em></h1>
+  <p class="lede">A weak logo, ad or product choice costs real money, and the bigger the company, the more it costs. Our carefully selected, identity-verified respondents from countries around the world choose in seconds and tell you why, and AI turns their comments into a clear result. <b>Get answers within hours, not weeks.</b></p>
+  <div class="cta"><a class="btn" href="#free">Start a free test &rarr;</a><button type="button" class="btn alt2" data-rt="survey">Create a survey</button></div>
+  <ul class="heroticks"><li><b>Small teams:</b> stop burning ad budget on a guess</li><li><b>Mid-size teams:</b> pick the strongest variant before every campaign</li><li><b>Large teams:</b> never scale a bad creative or positioning</li></ul>
+  <p class="mono fine herofine">150+ markets and 1M+ people describe our survey network. Fast visual tests launch in selected markets first and expand as the pilot grows. First test free, no credit card.</p>
+  <div class="demo" id="demo" aria-label="Animated walkthrough of a BrandPulse test">
+    <div class="dwinbar"><i></i><i></i><i></i><span class="mono">brandpulse.com/tests/new</span><span class="live mono"><i></i>Simulated</span></div>
+    <div class="dgrid"><div class="dleft" id="dleft"></div><div class="dright" id="dright"></div></div>
+    <div class="dsteps"></div>
+  </div>
+</section>
+<section class="wrap"><div class="statstrip">
+  <div><b>150+</b><span>markets and countries</span></div>
+  <div><b>1M+</b><span>verified people in our panel</span></div>
+  <div><b>Within hours</b><span>not weeks, usually the same day</span></div>
+  <div><b>100%</b><span>identity-verified people (service target)</span></div>
+</div></section>
+
+<section class="wrap sec" id="solutions">
+  <p class="eyebrow">What you can do</p>
+  <h2>Two ways to ask people, <em>one verified panel.</em></h2>
+  <div class="sol2">
+    <article class="solc">
+      <span class="mono soltag">A/B TESTS</span>
+      <h3>Which option would people choose?</h3>
+      <p class="solp">Show people two to four options. They pick the one they prefer and write why. You get a winner, vote counts and a short AI summary, usually within hours.</p>
+      <ol class="mini"><li><b>Write one question</b> in plain language.</li><li><b>Add 2 to 4 options:</b> logos, product photos, ads, names or headlines.</li><li><b>Pick your audience</b> by market, age and gender.</li><li><b>Read the result:</b> winner, reasons and country breakdown.</li></ol>
+      <p class="price2"><b>From $0.50</b> per vote · 2 options Standard, 3 to 4 options Premium (Elite reviewers)</p>
+      <div class="solcta"><a class="btn" href="#free">Start a free test &rarr;</a><a class="ulink" href="#examples">See examples</a></div>
+    </article>
+    <article class="solc alt">
+      <span class="mono soltag">SURVEYS</span>
+      <h3>Create a survey for any market</h3>
+      <p class="solp">Write 5 to 20 questions and run the same survey in every market you care about. Compare answers country by country to see where your product, price or message works best.</p>
+      <ol class="mini"><li><b>Your questions:</b> single and multiple choice, rating scales and open answers.</li><li><b>Screening:</b> only the people you want get through.</li><li><b>Every market:</b> any tier, or the All Markets bundle across 150+ countries.</li><li><b>Compare side by side</b>, with a dedicated research manager at 10,000+ responses.</li></ol>
+      <p class="price2"><b>From $2.25</b> per respondent · 5 to 20 questions</p>
+      <div class="solcta"><button type="button" class="btn" data-rt="survey">Create a survey &rarr;</button><a class="ulink" href="#markets">See markets</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap sec" id="why">
+  <p class="eyebrow">Why real people</p>
+  <h2>AI can analyze. <em>Only people can react.</em></h2>
+  <div class="whygrid">
+    <div class="whyc"><span class="mono">AI ALONE</span><h3>Reads data, guesses feelings</h3><p>AI can summarize and analyze very well, but it has no gut feeling. It does not know why a logo feels cheap, why a name sounds odd in Brazil, or why one ad gets the click.</p></div>
+    <div class="whyc hl"><span class="mono">REAL PEOPLE + AI</span><h3>See how people react, right away</h3><p>Verified people choose in seconds and say why. You see the real reaction first, and AI then turns it into a short report: the winner, the reasons and what to do next.</p></div>
+    <div class="whyc"><span class="mono">WHAT MATTERS MOST</span><h3>The first impression decides</h3><p>Customers decide in a few seconds. The most important thing is knowing which option people choose and why, before you spend on design, ads or a launch.</p></div>
+  </div>
+  <div class="verif"><span>✔ 100% verified people</span><span>✔ Identity checked</span><span>✔ Zero bots</span><span>✔ Attention checks on every test</span><span class="mono fine">Service target for this prototype, to be validated in the pilot.</span></div>
+</section>
+<section class="wrap sec checks" id="checks">
+  <p class="eyebrow">Check it free</p>
+  <h2>What do you want to <em>check today?</em></h2>
+  <p class="muted">Pick a question, add your options, and get a winner with real comments within hours. Your first test is free.</p>
+  <div class="checkgrid">
+    <a class="check" href="#free" data-try="logo" data-tryind="biz"><i>🏷️</i><b>Is my logo working?</b><span>Compare two logos for your business</span><em>Check free &rarr;</em></a>
+    <a class="check" href="#free" data-try="ad" data-tryind="ecom"><i>📣</i><b>Which ad is better?</b><span>Display ads, banners or YouTube thumbnails</span><em>Check free &rarr;</em></a>
+    <a class="check" href="#free" data-try="name" data-tryind="biz"><i>✍️</i><b>Which brand name?</b><span>Names, domains and headlines</span><em>Check free &rarr;</em></a>
+    <a class="check" href="#free" data-try="compete" data-tryind="ecom"><i>⚔️</i><b>Me vs competitors</b><span>What would people choose?</span><em>Check free &rarr;</em></a>
+  </div>
+</section>
+<section class="wrap sec" id="industries">
+  <p class="eyebrow">Industries</p>
+  <h2>Built for the teams that <em>choose creative.</em></h2>
+  <p class="muted">Whatever you sell, show people the options before you launch.</p>
+  <div class="indgrid">
+    <a class="indc" href="#free" data-try="compete" data-tryind="ecom"><i>🛒</i><b>E-commerce &amp; retail</b><span>Product photos, packaging, listings and display ads</span><em>Test product vs rivals &rarr;</em></a>
+    <a class="indc" href="#free" data-try="compete" data-tryind="apps"><i>🎮</i><b>Gaming &amp; apps</b><span>Store icons, screenshots, trailers and game names</span><em>Test an app icon &rarr;</em></a>
+    <a class="indc" href="#free" data-try="logo" data-tryind="biz"><i>💼</i><b>Business &amp; SaaS</b><span>Logos, brand names, domains and landing headlines</span><em>Test a logo &rarr;</em></a>
+    <a class="indc" href="#free" data-try="compete" data-tryind="pub"><i>📚</i><b>Publishing &amp; media</b><span>Book covers, titles and YouTube thumbnails</span><em>Test a cover &rarr;</em></a>
+    <a class="indc" href="#free" data-try="ad" data-tryind="ecom"><i>📣</i><b>Agencies &amp; creatives</b><span>Prove which concept wins before the client meeting</span><em>Test an ad &rarr;</em></a>
+    <a class="indc" href="#build" data-rt="survey"><i>🌍</i><b>Market entry &amp; research</b><span>Price, demand and brand perception in each country</span><em>Create a survey &rarr;</em></a>
+  </div>
+</section>
+
+<section class="wrap sec" id="markets">
+  <p class="eyebrow">Markets</p>
+  <h2>150+ markets, <em>1,000,000+ verified people.</em></h2>
+  <p class="muted">Our respondents live in countries all over the world. Each one is carefully selected, identity-verified and quality-checked before they can vote. Choose one tier, mix several, or take the All Markets bundle, and compare the results.</p><p class="mono fine">Reach note: 150+ markets and 1M+ people is our survey network. Fast visual tests start in selected markets first.</p>
+  <div class="mkgrid">
+    <div class="mkc"><span class="mono">TIER 1</span><b>$1.25<small> / vote</small></b><p>USA, Canada, UK, Germany, Australia, Switzerland, Nordics</p></div>
+    <div class="mkc"><span class="mono">TIER 2</span><b>$0.85<small> / vote</small></b><p>France, Spain, Italy, Netherlands, Japan, South Korea, UAE</p></div>
+    <div class="mkc"><span class="mono">TIER 3</span><b>$0.50<small> / vote</small></b><p>Brazil, Mexico, India, Poland, Romania, Serbia and more</p></div>
+    <div class="mkc hl"><span class="mono">ALL MARKETS</span><b>$0.75<small> / vote</small></b><p>A balanced sample across 150+ countries in one test</p></div>
+  </div>
+  <p class="mono fine">Prototype prices. Gender and age targeting are included. Surveys add $1.75 per respondent.</p>
+</section>
+<section class="wrap sec" id="packs">
+  <p class="eyebrow">Prepaid vote packs</p>
+  <h2>Buy votes in advance, <em>pay less per vote.</em></h2>
+  <p class="muted">Run several tests from one prepaid balance. Bigger packs cost less per vote. Prices are for the Tier 1 General Panel; the same balance goes further in Tier 2, Tier 3 and the All Markets bundle.</p>
+  <div class="packgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:18px">
+    <div class="mkc"><span class="mono">STARTER</span><b>100<small> votes</small></b><p>$125 · $1.25 each</p></div>
+    <div class="mkc"><span class="mono">CAMPAIGN</span><b>500<small> votes</small></b><p>$562.50 · $1.13 each<br><em>-10% volume discount</em></p></div>
+    <div class="mkc hl"><span class="mono">MULTI-MARKET</span><b>1,000<small> votes</small></b><p>$1,000 · $1.00 each<br><em>-20% volume discount</em></p></div>
+    <div class="mkc"><span class="mono">ENTERPRISE</span><b>10,000<small> votes</small></b><p>$8,125 · $0.81 each<br><em>-35% enterprise discount</em></p></div>
+    <div class="mkc"><span class="mono">CUSTOM</span><b style="font-size:22px">Need more?</b><p>Talk to us about a package for your team or agency.</p></div>
+  </div>
+  <p class="mono fine">Prototype prices. Checkout is not available in this prototype. Specific segments add $0.15 to $0.40 per vote and surveys add $1.75 per respondent.</p>
+</section><section class="wrap sec" id="filters">
+  <p class="eyebrow">Targeting and filters</p>
+  <h2>Choose exactly <em>who answers.</em></h2>
+  <p class="muted">Mix any filters you need. Gender and age are included free. Specific segments add $0.15 to $0.40 per vote. More segments on request.</p>
+  <div class="fgrid">
+    <div class="fg"><h4>🌍 Country and market</h4><div class="fchips"><span>150+ countries</span><span>Tier 1</span><span>Tier 2</span><span>Tier 3</span><span>All Markets bundle</span><span>Compare country by country</span></div></div>
+    <div class="fg"><h4>👤 Who they are</h4><div class="fchips"><span>Gender</span><span>Age range</span><span>Parents</span></div></div>
+    <div class="fg"><h4>💼 Work and business</h4><div class="fchips"><span>Small-business owners</span><span>B2B decision makers</span><span>Business and tech buyers</span></div></div>
+    <div class="fg"><h4>🛍️ What they do</h4><div class="fchips"><span>Online shoppers</span><span>Mobile gamers</span></div></div>
+    <div class="fg"><h4>⭐ Quality</h4><div class="fchips"><span>Standard verified reviewers</span><span>Elite verified reviewers</span><span>Screening questions</span></div></div>
+  </div>
+  <h3 class="sub">Everything you can run</h3>
+  <div class="alltypes">
+    <div><b>A/B and ranked tests</b><span>Logos · product photos · packaging · display ads · YouTube thumbnails · game icons · book covers</span></div>
+    <div><b>Names and copy tests</b><span>Brand names · domains · slogans · headlines · product descriptions</span></div>
+    <div><b>Competitor tests</b><span>Your product against rivals: what would people choose?</span></div>
+    <div><b>Surveys (5 to 20 questions)</b><span>Price testing · demand · brand perception · concept testing · ad feedback · market entry · customer satisfaction · open-ended answers</span></div>
+  </div>
+  <div class="solcta" style="margin-top:20px"><button type="button" class="btn" data-rt="survey">Build a test or survey &rarr;</button><a class="ulink" href="#free">Start a free test</a></div>
+</section>
+<section class="wrap sec" id="build">
+  <p class="eyebrow">Build your test or survey</p>
+  <h2>Set it up, see the live price, <em>preview the result.</em></h2>
+  <div class="demo-grid">
+    <form id="f" novalidate>
+      <div class="step"><span class="sn">1</span>Choose research type</div>
+      <div class="rtgrid" id="rtgrid">
+        <button type="button" class="rt on" data-rt="std"><b>Standard A/B Test</b><span>2 options · Standard Verified Reviewers</span><i class="mono">from $0.50/vote</i></button>
+        <button type="button" class="rt prem" data-rt="prem"><b>Premium Multi-Option <em>Elite</em></b><span>3–4 options ranked · Elite Verified Reviewers only</span><i class="mono">2x tier rate</i></button>
+        <button type="button" class="rt" data-rt="survey"><b>Full Custom Survey</b><span>5–20 questions · screening · open-ended</span><i class="mono">from $2.25/respondent</i></button>
+      </div>
+      <p class="mono fine" id="rtnote"></p>
+      <div class="elitebox" id="elitebox" hidden><b>Elite Verified Reviewers only</b><p>Premium tests go exclusively to reviewers who passed every verification layer: ID, email and phone verification, device fingerprinting, 95%+ attention-check accuracy and a proven voting history.</p><small class="mono">Service target for this prototype. Today the voter app has Junior, Senior and Elite levels.</small></div>
+
+      <div class="step"><span class="sn">2</span>Industry and question setup</div>
+      <label class="mono">Industry</label>
+      <div class="chips" id="inds"></div>
+      <div id="assetrow"><label class="mono">What are you testing?</label><div class="chips" id="assets"></div></div>
+      <label class="mono" id="qlabel" for="q">Question</label><input id="q" maxlength="110">
+      <div class="two" id="abrow">
+        <div><label class="mono" for="a">Option A</label><input id="a" maxlength="50"><label class="upl">Or upload your image <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" data-up="a"></label></div>
+        <div><label class="mono" for="b">Option B</label><input id="b" maxlength="50"><label class="upl">Or upload your image <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" data-up="b"></label></div>
+        <div id="crow" hidden><label class="mono" for="c">Option C</label><input id="c" maxlength="50"><label class="upl">Or upload your image <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" data-up="c"></label></div>
+        <div id="drow" hidden><label class="mono" for="d">Option D</label><input id="d" maxlength="50"><label class="upl">Or upload your image <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" data-up="d"></label></div>
+      </div>
+      <div id="nopt-wrap" class="nopt-row" hidden><span class="mono">Number of options</span><div id="nopt"><button type="button" data-n="3" class="on">3 options</button><button type="button" data-n="4">4 options</button></div></div>
+      <div id="qnrow" hidden>
+        <label class="mono" for="qn">Number of questions: <b id="qnval">10</b></label><input type="range" id="qn" min="5" max="20" step="1" value="10">
+        <p class="mono fine">Question types included: single choice · multi-choice · rating scale · open-ended text.</p>
+      </div>
+      <div class="previews" id="preview"></div>
+      <p class="mono fine" id="uploadnote">Type a slogan or name, or upload a logo, product image, game icon or ad. In this demo, images stay in your browser and are not uploaded.</p>
+
+      <div class="step"><span class="sn">3</span>Markets, demographics &amp; sample size</div>
+      <label class="mono">Market tier (price per vote)</label>
+      <div class="mkts" id="mkts"></div>
+      <p class="mono fine" id="mktnote" hidden>The free trial is locked to one market you choose, 50 random verified votes and Standard Verified Reviewers.</p>
+      <div class="demo3" id="demo3">
+        <div><label class="mono" for="gender">Gender</label><select id="gender"></select></div>
+        <div><label class="mono" for="age">Age range</label><select id="age"></select></div>
+        <div><label class="mono" for="trait">Audience segment</label><select id="trait"></select></div>
+      </div>
+      <div id="sizebox">
+        <label class="mono">Sample size</label>
+        <div class="sizes" id="sizes"></div>
+        <div id="bigwrap" class="bigwrap" hidden><label class="mono" for="big">Votes: <b id="bigval">1,000</b> · <span id="bigdisc"></span></label><input type="range" id="big" min="1000" max="9500" step="500" value="1000"></div>
+        <div id="entbox" class="entbox" hidden><b>Enterprise National / Global Study</b><p>35% enterprise discount and a dedicated research manager are included from 10,000 responses.</p></div>
+      </div>
+      <p class="mono fine" id="pricenote">Gender and age are included free. Audience segments other than General Panel add $0.15 to $0.40 per vote. Full surveys add $1.75 per respondent for multi-question depth. Votes are split evenly across selected tiers.</p>
+
+      <div class="step"><span class="sn">4</span>Launch</div>
+      <div id="gate" class="gatebox" hidden>
+        <h3>Free registration, no credit card</h3>
+        <p>Real, verified humans (not bots) vote on your test, so results usually arrive <b>within hours</b> by email. Work email only: Gmail, Yahoo and Hotmail are not accepted. 1 free test per company domain and IP.</p>
+        <div class="two">
+          <div><label for="rname">Full name</label><input id="rname" autocomplete="off" placeholder="First and last name"><p class="err" id="rname-e" hidden></p></div>
+          <div><label for="remail">Work email</label><input id="remail" type="email" autocomplete="off" placeholder="name@company.com"><p class="err" id="remail-e" hidden></p></div>
+          <div><label for="rsize">Business size</label><select id="rsize"><option value="">Select your size</option><option value="solo">Solo Founder / Creator</option><option value="small">Small Business (2–10)</option><option value="growing">Growing Business (11–50)</option><option value="mid">Mid-Market (51–250)</option><option value="ent">Enterprise (250+)</option></select><p class="err" id="rsize-e" hidden></p></div>
+          <div><label for="rco">Company name <span class="opt-l">Optional</span></label><input id="rco" autocomplete="off"></div>
+        </div>
+      </div>
+      <p class="mono fine" id="launchnote">Review the live quote on the right, then launch to see a simulated report.</p>
+      <p class="mono fine">Demo only. Nothing is charged or sent. Results are generated in your browser, and free-trial locks are simulated in this browser (a real launch enforces them by IP, device and company domain).</p>
+    </form>
+
+    <aside class="costbox" aria-live="polite">
+      <p class="eyebrow">Live quote</p>
+      <div class="price"><span class="mono" id="costnote">Exact total</span><b id="cost">$0</b></div>
+      <div id="lines"></div>
+
+      <p class="mono hint" id="hint"></p>
+      <div class="vbadge"><b>✔ 100% Verified Human Responses</b><span>Zero Bots · Attention-Check Guaranteed</span><small class="mono">Service target for this prototype, to be validated in the pilot.</small></div>
+      <button class="btn wide" type="submit" form="f" id="launch">Launch &amp; Simulate Campaign Results</button>
+
+    </aside>
+  </div>
+  <div class="report" id="report" aria-live="polite"><p class="eyebrow">Report preview</p><p class="mono empty">Configure your test or survey and press launch. The executive report appears here.</p></div>
+</section>
+
+<!-- 4 · How it works + trust -->
+<section class="wrap sec" id="how">
+  <p class="eyebrow">How it works</p>
+  <h2>Three steps from question <em>to decision.</em></h2>
+  <div class="steps3">
+    <div class="s3"><b class="mono">1</b><h3>Pick your test or survey</h3><p>Choose a visual A/B test, a premium multi-option ranking or a full survey. Add your question, images and audience.</p></div>
+    <div class="s3"><b class="mono">2</b><h3>Verified humans vote within hours</h3><p>Identity-verified reviewers from 150+ countries answer. Bots, duplicates and low-quality answers are filtered out.</p></div>
+    <div class="s3"><b class="mono">3</b><h3>Get AI Insights &amp; demographic breakdown</h3><p>A clear winner, the reasons behind it, and splits by country, gender and age, sent straight to your inbox.</p></div>
+  </div>
+  <div class="ipbadge"><span aria-hidden="true">🔒</span><div><b>NDA &amp; IP protection</b><p>Planned: reviewers accept confidentiality terms and see per-reviewer watermarked assets. You own your assets, and we never reuse or share them. Consent-based panel, GDPR by design.</p></div></div>
+</section>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="fbar mono">
+      <span>BrandPulse for Business · prototype, dummy data only. Statements describe the intended service, not confirmed compliance.</span>
+      <span class="flinks"><button type="button" data-modal="privacy">Privacy Policy</button><button type="button" data-modal="terms">Terms of Service</button><button type="button" data-modal="contact">Contact Sales</button><button type="button" class="tinyreset" data-reset="1">Reset demo</button></span>
+    </div>
+  </div>
+</footer>
+
+<dialog id="modal" aria-labelledby="mtitle"><div class="mbox"><button type="button" class="mclose" id="mclose" aria-label="Close">&times;</button><div id="mbody"></div></div></dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

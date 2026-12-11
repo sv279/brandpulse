@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BrandPulse - 5-second brand votes, daily tournaments and rewards</title>
+<meta name="description" content="BrandPulse: 5-second A/B votes on logos and slogans, a daily brand tournament and rewards. Prototype with dummy data only.">
+<meta name="theme-color" content="#0b1220">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Main screen container: every screen (auth, verify, app) is rendered here by app.js -->
+<div id="app"></div>
+<!-- Modals (wheel, legal text, redeem), toasts and the cookie banner live outside #app so re-rendering never interrupts them -->
+<div id="modal-root"></div>
+<div id="toast-root" aria-live="polite"></div>
+<div id="cookie-root"></div>
+<noscript>This prototype needs JavaScript.</noscript>
+<script src="app.js"></script>
+</body>
+</html>
