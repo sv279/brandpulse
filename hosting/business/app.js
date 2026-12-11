@@ -638,6 +638,17 @@
     if (c[o[0]] === c[o[1]] && c[o[1]] > 0) { c[o[0]]++; c[o[c.length - 1]] = Math.max(0, c[o[c.length - 1]] - 1); if (c.reduce(function (x, y) { return x + y; }, 0) !== N) { c[o[1]]--; c[o[c.length - 1]]++; } }
     return c;
   }
+  /* "What voters said": written opinions from the Voter app (same browser/domain) plus clearly marked samples */
+  function opinionsBlock(t, topI) {
+    var brand = ((me() || {}).company || 'Demo Brand Co.').slice(0, 30), real = [], L = ['A', 'B', 'C', 'D'], w = L[topI] || 'B';
+    try { real = JSON.parse(store.get('bp_opinions') || '[]').filter(function (o) { return o.brand === brand && o.text; }).reverse().slice(0, 8); } catch (x) { real = []; }
+    var samples = ['Option ' + w + ' looks clearer and is easier to understand at a glance.', 'I would trust ' + w + ' more. It feels more professional.', w + ' stands out more. The other option blends in.', 'Hard to choose, but ' + w + ' feels more memorable.'];
+    var row = function (txt, tag) { return '<div style="padding:10px 12px;border:1px solid #E2E8F0;border-radius:10px;margin:6px 0;background:#fff"><span style="font-size:12px;color:#64748B;font-weight:600">' + tag + '</span><div>' + esc(txt) + '</div></div>'; };
+    var html = '<h4>What voters said</h4>';
+    if (real.length) html += '<p class="mono fine">Written by voters in the Voter app (demo, same browser).</p>' + real.map(function (o) { return row(o.text, '🗣️ Voter opinion · ' + esc(o.date || '')); }).join('');
+    if (real.length < 3) html += '<p class="mono fine">' + (real.length ? 'More sample opinions (simulated):' : 'No written opinions yet. Sample opinions (simulated):') + '</p>' + samples.slice(0, 4 - real.length).map(function (s) { return row(s, 'Sample'); }).join('');
+    return html + '<p class="mono fine">In a real test, every voter writes a short opinion that explains their choice.</p>';
+  }
   function freeReport(t) {
     var s = synth(t), n = t.opts.length, rand = rng(hash(t.q + '|' + t.opts.join('|') + t.ind)), valid = FREE_N, L = ['A', 'B', 'C', 'D'], sh = freeCounts(simShares(n, rand), FREE_N).map(function (c) { return c * 100 / FREE_N; });
     var ord = sh.map(function (v, i) { return i; }).sort(function (x, y) { return sh[y] - sh[x]; }), topI = ord[0], secI = ord[1], gap = sh[topI] - sh[secI];
@@ -646,7 +657,7 @@
     return resultCards(s, sh, valid) +
       
       '<h4>Why people chose the winner</h4>' + rr.map(function (x) { return '<div class="rrow"><span class="rn wide">' + esc(x.r) + '</span><div class="rb"><i style="width:' + x.p * 2 + '%"></i></div><b>' + x.p + '%</b></div>'; }).join('') +
-      '<div class="lockmsg"><b>🔒 Country, gender and age breakdowns</b><p>50 votes are a quick first signal. Breakdowns by country, gender and age need 100+ votes and come with paid tests.</p></div>' +
+      opinionsBlock(t, topI) + '<div class="lockmsg"><b>🔒 Country, gender and age breakdowns</b><p>50 votes are a quick first signal. Breakdowns by country, gender and age need 100+ votes and come with paid tests.</p></div>' +
       '<p class="mono fine">Simulated in your browser for this demo, not a real result. A real free test collects 50 verified votes, a quick first signal.</p>' +
       '<div class="upgrade"><div><b>Want more votes, other countries or Elite reviewers?</b><p>Run a paid test from $0.50 per vote, or a full market survey.</p></div><a class="btn yel" href="#build">Build a paid test &rarr;</a></div>';
   }

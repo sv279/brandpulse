@@ -521,11 +521,13 @@ input:focus,select:focus{border-color:#155DFC}
 .pf-hero b{font-size:22px;color:#fff}
 .pf-hero .small{color:#DCE8FF}
 .pf-hero .btn{width:auto;flex:none}
-.pgrid{display:grid;gap:16px;grid-template-columns:1fr}
-.pgrid .col{display:flex;flex-direction:column;gap:16px}
+.pgrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.pgrid{min-width:0}
+.pgrid .col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.pgrid .card{min-width:0;overflow-wrap:anywhere}
 .pgrid .col>.card{margin:0}
 .pgrid .btn.danger{margin-top:6px}
-@media (min-width:768px){ #app.app .main>.pgrid{grid-column:1/-1;grid-template-columns:1fr 1fr;align-items:start} #app.app .main>.pf-hero{grid-column:1/-1} }
+@media (min-width:768px){ #app.app .main>.pgrid{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start} #app.app .main>.pf-hero{grid-column:1/-1} }
 
 /* v8b: grouped menu like reference */
 .side-h{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#94A3B8;padding:14px 14px 4px}
