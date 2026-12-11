@@ -787,8 +787,8 @@
   }
   function resetDemo() { [K_REG, K_FREE, K_DOMS, K_EMAIL, K_ACC, K_SES].forEach(function (k) { store.del(k); }); trialSnap = null; freeDone = null; F.err = {}; renderAuth(); update(); route(); }
   function route() {
-    var h = (location.hash || '#home').slice(1), v = (h === 'examples' || h === 'free' || h === 'dash' || h === 'pricing') ? h : 'home';
-    ['home', 'examples', 'free', 'dash', 'pricing'].forEach(function (x) { $('#view-' + x).hidden = x !== v; });
+    var h = (location.hash || '#home').slice(1), v = (h === 'examples' || h === 'free' || h === 'dash' || h === 'pricing' || h === 'partners') ? h : 'home';
+    ['home', 'examples', 'free', 'dash', 'pricing', 'partners'].forEach(function (x) { $('#view-' + x).hidden = x !== v; });
     [].forEach.call(document.querySelectorAll('[data-nav]'), function (a) { a.classList.toggle('on', a.dataset.nav === v); });
     if (v === 'examples') renderExamples();
     if (v === 'free') { if (!me()) freeDone = null; renderFree(); }
@@ -797,6 +797,7 @@
     if (el) setTimeout(function () { el.scrollIntoView(); }, 0); else window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
+  document.addEventListener('submit', function (e) { if (e.target.id === 'pform2') { e.preventDefault(); $('#pok2').hidden = false; } });
   document.addEventListener('click', function (e) {
     var x;
     if ((x = e.target.closest('[data-extab]'))) { exKey = x.dataset.extab; renderExamples(); }
