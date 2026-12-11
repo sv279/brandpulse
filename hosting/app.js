@@ -212,7 +212,7 @@
       c('🎮', 'Game Icons & App Art', 'Same game, different icons and screenshots: which makes you download?', '3 tests · up to +75 Coins') +
       c('💬', 'Names, Domains & Headlines', 'Which business name, domain or headline would you pick?', '3 tests · up to +75 Coins') +
       c('📣', 'Display Ads & YouTube', 'Same offer, different ads and YouTube thumbnails: which gets your click?', '3 tests · up to +75 Coins') +
-      '</div><div class="vtspons">🏢 <b>Live sponsored brand campaigns</b> from the business portal pay 200 to 300 Coins per vote.</div></section>';
+      '</div><div class="vtspons">🏢 <b>Live sponsored brand campaigns</b> from the business portal pay 200 to 300 Coins per vote (free brand tests pay 75).</div></section>';
   }
   /* ---------- Shared sections: reviewer expectations, FAQ, About page ---------- */
   function expectSection() {
@@ -618,7 +618,7 @@
     const cm = (k, w) => catN(k) + ' ' + w + ' · +' + catUp(k) + ' Coins', meta = { logo: ['🏷️', 'Logos & Brand Identity', cm('logo', 'Logo Battles')], shop: ['🛒', 'E-Commerce & Packaging', cm('shop', 'Product & Store Tests')], game: ['🎮', 'Game Icons & App Art', cm('game', 'Gaming Tests')], slogan: ['💬', 'Names, Domains & Headlines', cm('slogan', 'Name & Copy Tests')], ads: ['📣', 'Display Ads & YouTube', cm('ads', 'Ad & Video Tests')] };
     const bts = brandTests(), bt = bts.length ? bts[bts.length - 1] : null, cards = [], chips = [];
     const chip = n => chips.push('<span class="badge" style="background:#DCFCE7;color:#166534;font-weight:600">✓ ' + n + '</span>');
-    if (bt) { if (user.data.daily.brand) chip(esc(bt.brand) + ' (brand test)'); else cards.push('<div class="dtask" style="border:2px solid #f59e0b;background:#fffbeb"><div class="dt-top"><span class="dt-ic">🏢</span><span class="dt-n" style="width:auto;padding:0 8px">NEW</span></div><b class="dt-t">' + esc(bt.brand) + '</b><span class="badge reward dt-r">Paid by brands · +' + brandPts() + ' Coins</span><button class="btn sm" data-act="duel-start" data-kind="brand">Start Vote →</button></div>'); }
+    if (bt) { if (user.data.daily.brand) chip(esc(bt.brand) + ' (brand test)'); else cards.push('<div class="dtask"' + (bt.plan === 'paid' ? ' style="border:2px solid #f59e0b;background:#fffbeb"' : '') + '><div class="dt-top"><span class="dt-ic">🏢</span><span class="dt-n" style="width:auto;padding:0 8px">NEW</span></div><b class="dt-t">' + esc(bt.brand) + '</b><span class="badge reward dt-r">' + (bt.plan === 'paid' ? 'Paid by brands · ' : 'Brand test · ') + '+' + brandPts() + ' Coins</span><button class="btn sm" data-act="duel-start" data-kind="brand">Start Vote →</button></div>'); }
     list.filter(t => meta[t.id]).forEach((t, i) => {
       const m = meta[t.id];
       if (t.done) return chip(m[1]);
@@ -658,7 +658,7 @@
   }  /* Live sponsored campaigns: tests that brands launched from BrandPulse for Business */
   function sponsoredSection() {
     const tests = brandTests(), dl = user.data.daily; if (tests.length) return '';
-    const head = '<div class="sponshead"><h3>🏢 ' + (tests.length ? 'New Brand Challenge' : 'Brand Challenges') + '</h3><span class="badge reward">' + (tests.length ? 'NEW · ' : '') + 'Paid by brands · ' + '+' + brandPts() + ' Coins</span></div>';
+    const head = '<div class="sponshead"><h3>🏢 ' + (tests.length ? 'New Brand Challenge' : 'Brand Challenges') + '</h3><span class="badge reward">' + (tests.length ? 'NEW · ' : '') + 'Free tests 75 Coins · Paid tests 200 to 300 Coins</span></div>';
     if (!tests.length) return '<div class="card spons">' + head + '<p class="small muted">No brand challenges right now. When a brand launches a test in BrandPulse for Business, it appears here as a New Brand Challenge and you earn Coins for voting.</p><p class="small muted">Have a test code from the Business portal? Paste it on the <a href="#for-brands">For Brands</a> page.</p></div>';
     const b = tests[tests.length - 1];
     return '<div class="card spons">' + head + '<div class="sponsrow"><div class="dt-ic">🏢</div><div class="dtb"><b>' + esc(b.brand) + '</b><div class="small muted">' + esc(b.q) + '</div><div class="small muted">' + esc(b.market || 'ALL') + ' · ' + fmt(b.votes || 0) + ' voters wanted</div></div>' +
@@ -687,7 +687,7 @@
   }
   function viewLevels() {
     const d = user.data, li = lvlIdx(), xp = d.xpTotal || 0;
-    const steps = [['☀️', 'Check in every day', 'Keeps your streak alive and pays +50 Coins'], ['🧪', 'Vote in the Brand Lab', 'Test votes pay +15 Coins each, plus a finish bonus. Live brand campaigns pay 200 to 300 Coins per vote'], ['🏆', 'Pick a tournament finalist', '+50 Coins now, and a bonus when the result is revealed'], ['🎁', 'Check in and finish 3 of 5 test categories', 'Opens the Daily Chest for +250 Coins']];
+    const steps = [['☀️', 'Check in every day', 'Keeps your streak alive and pays +50 Coins'], ['🧪', 'Vote in the Brand Lab', 'Test votes pay +15 Coins each, plus a finish bonus. Live brand campaigns pay 200 to 300 Coins per vote (free brand tests pay 75)'], ['🏆', 'Pick a tournament finalist', '+50 Coins now, and a bonus when the result is revealed'], ['🎁', 'Check in and finish 3 of 5 test categories', 'Opens the Daily Chest for +250 Coins']];
     const cards = LEVELS.map((l, i) => {
       const p = lvlProgress(i), state = i < li ? 'done' : i === li ? 'now' : 'next';
       const days = i ? Math.max(1, Math.ceil(Math.max(0, l.xp - xp) / DAILY_EST)) : 0;
@@ -783,20 +783,20 @@
     { id: 'b3', at: 7, bonus: 120, t: 'Bonus task: Tagline Round (3 pairs)', r: 'up to +165' }
   ];
   const TAGS = ['More Modern', 'More Trustworthy', 'Cleaner Look'];
-  const brandTests = () => readJSON('bp_tests', []);
+  const brandTests = () => readJSON('bp_tests', []).filter(x => x.plan !== 'paid' || (user && lvlIdx() >= 1)); /* free tests reach every voter, paid tests only Senior and Elite */
   /* demo hand-off from BrandPulse for Business: a base64 test code (from a link or pasted). Returns the brand name or '' */
   function importTest(code) {
     try {
       const t = JSON.parse(decodeURIComponent(escape(atob(String(code).trim().replace(/\s+/g, ''))))), s = (x, n) => String(x || '').slice(0, n);
       const brand = s(t.brand, 30) || 'Demo Brand Co.', qq = s(t.q, 90), a = s(t.a, 60), b = s(t.b, 60);
       if (!qq || !a || !b) return '';
-      const tests = brandTests();
-      tests.push({ id: Date.now(), brand: brand, q: qq, a: a, b: b, pa: 42 + (a.length * 7 + b.length * 13 + brand.length) % 26, votes: Math.min(parseInt(t.votes, 10) || 100, 50000), market: s(t.market, 60) || 'ALL' });
+      const tests = readJSON('bp_tests', []);
+      tests.push({ id: Date.now(), brand: brand, q: qq, a: a, b: b, pa: 42 + (a.length * 7 + b.length * 13 + brand.length) % 26, votes: Math.min(parseInt(t.votes, 10) || 100, 50000), market: s(t.market, 60) || 'ALL', plan: t.plan === 'paid' ? 'paid' : 'free' });
       writeJSON('bp_tests', tests.slice(-5));
       return brand;
     } catch (e) { return ''; }
   }
-  const duelRounds = k => EXTRA[k] ? EXTRA[k] : k === 'brand' ? brandTests().slice(-1).map(b => ({ id: 'bt' + b.id, q: b.q, req: true, base: [b.pa, 100 - b.pa], a: IMGOPT(b.imgA, esc(b.brand), esc(b.a)), b: IMGOPT(b.imgB, esc(b.brand), esc(b.b)) })) : isLab(k) ? (a => labIds(k).map(id => a.filter(r => r.id === id)[0]).map(r => PRO0[r.id] ? Object.assign({}, r, { opts: PRO0[r.id]() }) : r))(L6().concat(L6X())) : daySet() === 2 ? SLOGANS_X[1].concat(SLOGANS.slice(0, 1)) : daySet() ? SLOGANS_X[0] : SLOGANS;
+  const duelRounds = k => EXTRA[k] ? EXTRA[k] : k === 'brand' ? brandTests().slice(-1).map(b => ({ id: 'bt' + b.id, q: b.q, req: b.plan === 'paid', base: [b.pa, 100 - b.pa], a: IMGOPT(b.imgA, esc(b.brand), esc(b.a)), b: IMGOPT(b.imgB, esc(b.brand), esc(b.b)) })) : isLab(k) ? (a => labIds(k).map(id => a.filter(r => r.id === id)[0]).map(r => PRO0[r.id] ? Object.assign({}, r, { opts: PRO0[r.id]() }) : r))(L6().concat(L6X())) : daySet() === 2 ? SLOGANS_X[1].concat(SLOGANS.slice(0, 1)) : daySet() ? SLOGANS_X[0] : SLOGANS;
   const pageTabs = (cur, items) => '<div class="seg" style="margin-bottom:12px">' + items.map(x => '<button data-act="tab" data-tab="' + x[0] + '" class="' + (cur === x[0] ? 'on' : '') + '">' + x[1] + '</button>').join('') + '</div>';
   function viewLab() {
     const s = ui.duel, dl = user.data.daily;
@@ -1338,7 +1338,7 @@
   ];
   /* coins rotate every day: each category pays 10, 15 or 20 per vote (plus 5 per test for finishing); a live brand test pays 200 to 300 */
   const votePts = k => [15, 20, 10][(dayIdx() + ['logo', 'shop', 'ads', 'game', 'slogan'].indexOf(k)) % 3];
-  function brandPts() { const b = brandTests().slice(-1)[0]; return b ? 200 + ((String(b.brand).length + String(b.q).length) % 5) * 25 : 200; }
+  function brandPts() { const b = brandTests().slice(-1)[0]; if (b && b.plan !== 'paid') return 75; return b ? 200 + ((String(b.brand).length + String(b.q).length) % 5) * 25 : 200; }
   const catN = k => duelRounds(k).filter(r => !r.check).length, catBonus = k => 5 * catN(k), catUp = k => catN(k) * (votePts(k) + 5);
   /* which tests each category shows on which day (day set = days since registration, rotating through 3 sets) */
   const DAYSETS = {

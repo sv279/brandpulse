@@ -428,7 +428,7 @@
       var list = JSON.parse(store.get('bp_tests') || '[]'), full = JSON.parse(JSON.stringify(test));
       full.id = Date.now(); full.pa = 42 + (test.a.length * 7 + test.b.length * 13 + test.brand.length) % 26;
       list.push(full); store.set('bp_tests', JSON.stringify(list.slice(-5)));
-      var lite = { brand: test.brand, q: test.q, a: test.a, b: test.b, votes: test.votes, market: test.market };
+      var lite = { brand: test.brand, q: test.q, a: test.a, b: test.b, votes: test.votes, market: test.market, plan: test.plan };
       lastCode = btoa(unescape(encodeURIComponent(JSON.stringify(lite))));
       href += (VOTER_URL.indexOf('?') < 0 ? '?' : '&') + 'bptest=' + encodeURIComponent(lastCode);
     } catch (x) { /* storage unavailable, plain link still works */ }
@@ -463,7 +463,7 @@
   function msg(t) { $('#report').innerHTML = '<p class="eyebrow">Report preview</p><p class="mono empty">' + t + '</p>'; $('#report').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
   function voterLink(s) {
     if (isSurvey(s)) return VOTER_URL;
-    var cc = calc(s), test = { brand: ($('#rco').value || '').trim().slice(0, 30) || 'Demo Brand Co.', q: s.q.slice(0, 90), a: s.a.slice(0, 60), b: s.b.slice(0, 60), votes: cc.n, market: mktName(cc), imgA: s.img.a || '', imgB: s.img.b || '' };
+    var cc = calc(s), test = { brand: ($('#rco').value || '').trim().slice(0, 30) || 'Demo Brand Co.', q: s.q.slice(0, 90), a: s.a.slice(0, 60), b: s.b.slice(0, 60), votes: cc.n, market: mktName(cc), plan: 'paid', imgA: s.img.a || '', imgB: s.img.b || '' };
     return handoff(test);
   }
   function showReport(s, intro) {
@@ -754,13 +754,13 @@
   }
   function sendLink(t) {
     if (t.opts.length < 2) return '';
-    var href = handoff({ brand: ((me() || {}).company || 'Demo Brand Co.').slice(0, 30), q: t.q.slice(0, 90), a: t.opts[0].slice(0, 60), b: t.opts[1].slice(0, 60), votes: FREE_N, market: mkName(t.mk), imgA: t.img.a || '', imgB: t.img.b || '' });
+    var href = handoff({ brand: ((me() || {}).company || 'Demo Brand Co.').slice(0, 30), q: t.q.slice(0, 90), a: t.opts[0].slice(0, 60), b: t.opts[1].slice(0, 60), votes: FREE_N, market: mkName(t.mk), plan: 'free', imgA: t.img.a || '', imgB: t.img.b || '' });
     return '<p class="mono fine">Want to see it as a voter? It shows up in the Voter app dashboard as a <b>New Brand Challenge</b>.</p><a class="btn alt2" href="' + esc(href) + '" target="_blank" rel="noopener">Send to my Voter dashboard &#8599;</a>';
   }
   function freeDonePanel(id) {
     var t = findTest(id); if (!t) { freeDone = null; return ''; }
     var vl = '';
-    if (t.opts.length >= 2) { var href = handoff({ brand: ((me() || {}).company || 'Demo Brand Co.').slice(0, 30), q: t.q.slice(0, 90), a: t.opts[0].slice(0, 60), b: t.opts[1].slice(0, 60), votes: FREE_N, market: mkName(t.mk), imgA: t.img.a || '', imgB: t.img.b || '' }); vl = '<a class="btn alt2" href="' + esc(href) + '" target="_blank" rel="noopener">Send to my Voter dashboard &#8599;</a>'; }
+    if (t.opts.length >= 2) { var href = handoff({ brand: ((me() || {}).company || 'Demo Brand Co.').slice(0, 30), q: t.q.slice(0, 90), a: t.opts[0].slice(0, 60), b: t.opts[1].slice(0, 60), votes: FREE_N, market: mkName(t.mk), plan: 'free', imgA: t.img.a || '', imgB: t.img.b || '' }); vl = '<a class="btn alt2" href="' + esc(href) + '" target="_blank" rel="noopener">Send to my Voter dashboard &#8599;</a>'; }
     return '<div class="okbar">✅ Your free test is live! Results will be emailed to <b>' + esc((me() || {}).email) + '</b> within hours and will also appear below and in your dashboard.<small class="mono">Demo only: nothing is actually sent.</small></div><h3 class="ftitle">' + esc(FTYPES[t.type].n) + ' · ' + esc(IND[t.ind].n) + ' · ' + esc(mkName(t.mk)) + '</h3><p class="muted">' + esc(t.q) + '</p><div id="freeres">' + testStatus(t) + '</div><div class="actions" style="flex-direction:row;flex-wrap:wrap">' + '<a class="btn" href="#dash">Open my dashboard &rarr;</a>' + vl + '</div>';
   }
 
