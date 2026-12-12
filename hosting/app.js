@@ -734,7 +734,7 @@
     const st = user.data.streak, d = user.data;
     const sRows = [3, 5, 7, 14].map(n => '<div class="srow' + (st >= n ? ' got' : '') + '"><span class="sday">Day ' + n + '</span><span class="sbar"><i style="width:' + Math.min(100, st / n * 100) + '%"></i></span><span class="sval">+' + fmt(STREAK_BONUS[n]) + ' Coins</span><span class="sst">' + (st >= n ? '✓' : '🔒') + '</span></div>').join('');
     const goals = '<div class="card goals"><h3>🎯 Your goals</h3>' +
-      '<div class="goal"><b>Weekly Prize Draw</b><span class="small muted"> Reach the weekly goal with your votes and tasks (spins do not count), then claim your entry.</span><div class="small" style="margin-top:4px">This week: <b>' + fmt(d.weeklyXP) + '</b> Coins toward the goal</div></div>' +
+      '<div class="goal"><b>Weekly Prize Draw</b><span class="small muted"> Reach the weekly goal with your votes and tasks, then claim your entry.</span><div class="small" style="margin-top:4px">This week: <b>' + fmt(d.weeklyXP) + '</b> Coins toward the goal</div></div>' +
       '<div class="goal"><b>$10 voucher</b><span class="small muted"> Save 20,000 Coins and redeem it any time.</span><div class="bar big"><i style="width:' + Math.min(100, d.coins / THRESHOLD * 100) + '%"></i></div><div class="small muted" style="margin-top:4px">' + fmt(Math.min(d.coins, THRESHOLD)) + ' / ' + fmt(THRESHOLD) + ' Coins</div></div></div>' +
       '<div class="card"><h3>🔥 Streak bonuses</h3><p class="small muted">Check in every day. Reach a day to unlock the bonus. You are on day <b>' + st + '</b>. Your multiplier also grows by 0.1x per day, up to 2x.</p>' +
       '<div class="shead"><span>Streak</span><span>Progress</span><span>Bonus</span><span></span></div>' + sRows + '</div>';
@@ -1568,7 +1568,7 @@
     const e2 = Math.max(0, Math.min(EXTRA2, earned - Q));
     const big = '<div class="cdstrip" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#fff4d6,#ffe3b0);border:1px solid #f3c969;border-radius:12px;padding:10px 12px;margin:0 0 10px"><div><div class="small" style="color:#7a5200"><b>⏳ Weekly draw closes in</b></div><div class="cd-big" style="font-size:24px;font-weight:800;color:#5a3b00" data-keep>' + countdown() + '</div></div><div class="small" style="text-align:right;color:#7a5200">Draw: Tue 20:00 UTC<br>🏆 50 winners · $500 prizes</div></div>';
     return '<div class="qbar">' + big + entryPill() +
-      (claimableNow() > 0 ? '<div class="small muted" style="margin:6px 0 10px"><b>' + (ent === 0 ? '🎉 You reached your weekly Coin goal!' : '🎉 You unlocked your 2x Boost Entry!') + '</b> Claim it to enter Tuesday\'s draw. Unclaimed entries do not count.</div>' + claimBtn('wide') : ent === 0 ? '<div style="display:flex;justify-content:space-between"><b>Weekly draw progress (task Coins)</b><b style="color:var(--accent2)" data-keep>' + fmt(Math.min(earned, Q)) + ' / ' + fmt(Q) + '</b></div>' + bar(earned, Q) + '<div class="small muted">' + hint + ' <span>Counts Coins you earn this week from your daily tasks and tournaments. Spin Coins do not count toward the draw. Your balance of</span> <b data-keep>' + fmt(user.data.coins) + '</b> <span>Coins is separate and counts toward your payout.</span></div>' + lockBtn(Q - earned, 'Claim Entry (1/2)')
+      (claimableNow() > 0 ? '<div class="small muted" style="margin:6px 0 10px"><b>' + (ent === 0 ? '🎉 You reached your weekly Coin goal!' : '🎉 You unlocked your 2x Boost Entry!') + '</b> Claim it to enter Tuesday\'s draw. Unclaimed entries do not count.</div>' + claimBtn('wide') : ent === 0 ? '<div style="display:flex;justify-content:space-between"><b>Weekly draw progress (task Coins)</b><b style="color:var(--accent2)" data-keep>' + fmt(Math.min(earned, Q)) + ' / ' + fmt(Q) + '</b></div>' + bar(earned, Q) + '<div class="small muted">' + hint + ' <span>Counts Coins you earn this week from your daily tasks and tournaments. Spin Coins count too. Your balance of</span> <b data-keep>' + fmt(user.data.coins) + '</b> <span>Coins is separate and counts toward your payout.</span></div>' + lockBtn(Q - earned, 'Claim Entry (1/2)')
         : '<div style="display:flex;justify-content:space-between;gap:8px"><b>+1,000 Coins for 2x Win Chance — Max 2/2 Entries</b><b style="color:var(--accent2)" data-keep>' + fmt(e2) + ' / ' + fmt(EXTRA2) + '</b></div>' + bar(e2, EXTRA2) + (ent === 1 ? lockBtn(Q + EXTRA2 - earned, 'Claim 2x Boost Entry (2/2)') : '')) +
       '<div class="small muted"><b>Fair Draw Guarantee:</b> <span>Having 2 entries doubles your odds of winning, and each user can win at most 1 prize per weekly draw so 50 unique reviewers win every Tuesday.</span></div>' +
       '<div class="small muted"><span>Next draw:</span> <b data-keep>Tue 20:00 UTC</b> · <span>Ends in:</span> <b data-keep>' + countdown() + '</b></div></div>';
@@ -1803,9 +1803,12 @@
      9. Wheel (welcome spin and daily spin)
      ========================================================= */
   const WHEEL = [
-    { label: '+100', sub: 'Coins', w: 30, coins: 100, color: '#243455' }, { label: '+250', sub: 'Coins', w: 25, coins: 250, color: '#F2703A' },
-    { label: '2x', sub: 'Boost', w: 15, boost: true, color: '#243455' }, { label: '+500', sub: 'Coins', w: 15, coins: 500, color: '#F2703A' },
-    { label: 'Streak', sub: 'Shield', w: 10, shield: true, color: '#243455' }, { label: '+1,000', sub: 'JACKPOT', w: 5, coins: 1000, color: '#d9531f' }
+    { label: '+100', sub: 'Coins', w: 30, coins: 100, color: '#243455' },
+    { label: '+150', sub: 'Coins', w: 25, coins: 150, color: '#F2703A' },
+    { label: '2x', sub: 'Boost', w: 12, boost: true, color: '#243455' },
+    { label: '+200', sub: 'Coins', w: 18, coins: 200, color: '#F2703A' },
+    { label: 'Streak', sub: 'Shield', w: 10, shield: true, color: '#243455' },
+    { label: '+500', sub: 'JACKPOT', w: 5, coins: 500, color: '#d9531f' }
   ];
   function wheelSVG() {
     const R = 100, pt = (deg, r) => [(r * Math.sin(deg * Math.PI / 180)).toFixed(2), (-r * Math.cos(deg * Math.PI / 180)).toFixed(2)];
@@ -2198,7 +2201,7 @@
     const d = user.data, idx = pickSegment(), seg = WHEEL[idx];
     if (w.kind === 'welcome') d.welcomeSpun = true; else d.daily.spin = true;
     let msg;
-    if (seg.coins) { ensureWeek(); d.coins += seg.coins; d.xpTotal = (d.xpTotal || 0) + seg.coins; msg = '🎉 You won ' + fmt(seg.coins) + ' Coins' + (seg.coins === 1000 ? ' (JACKPOT)!' : '!'); }
+    if (seg.coins) { ensureWeek(); d.coins += seg.coins; d.xpTotal = (d.xpTotal || 0) + seg.coins; d.weeklyXP = (d.weeklyXP || 0) + seg.coins; if (d.drop) d.drop.earned = (d.drop.earned || 0) + seg.coins; msg = '🎉 You won ' + fmt(seg.coins) + ' Coins' + (seg.coins === 500 ? ' (JACKPOT)!' : '!'); }
     else if (seg.boost) { d.boost = true; msg = '⚡ 2x Boost! Your next reward counts double.'; }
     else { d.shield += 1; msg = '🛡️ Streak Shield! It protects one missed day.'; }
     save();
