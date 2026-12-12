@@ -67,16 +67,17 @@
 
   /* ---- industries and what can be tested in each ---- */
   var IND = {
-    ecom: { n: 'E-Commerce', ic: '🛒', trait: 'shop', budget: 9000, assets: ['product', 'pack', 'ad', 'slogan', 'subject', 'adcopy', 'cta'], sq: 'How likely are you to buy this product at $19?', r: ['Looks more premium', 'Stands out on the shelf', 'Cleaner design', 'Feels more natural'] },
-    apps: { n: 'Gaming & Apps', ic: '🎮', trait: 'game', budget: 8000, assets: ['icon', 'ad', 'thumb', 'name', 'adcopy', 'cta'], sq: 'How interested are you in this new game concept?', r: ['Stands out in the store', 'Looks fun to play', 'Clear at small size', 'Feels high quality'] },
-    biz: { n: 'Business & SaaS', ic: '💼', trait: 'biz', budget: 10000, assets: ['logo', 'name', 'domain', 'slogan', 'ad', 'subject', 'adcopy', 'cta'], sq: 'How interested are you in this new service concept?', r: ['More trustworthy', 'Easier to remember', 'Looks more modern', 'Fits the industry'] },
-    pub: { n: 'Publishing', ic: '📚', trait: 'gen', budget: 4000, assets: ['cover', 'thumb', 'name', 'slogan', 'subject', 'cta'], sq: 'How interested are you in this book idea?', r: ['Grabs attention fast', 'Makes me curious', 'Looks professional', 'Clear genre signal'] }
+    ecom: { n: 'E-Commerce', ic: '🛒', trait: 'shop', budget: 9000, assets: ['product', 'pack', 'ad', 'landing', 'slogan', 'subject', 'adcopy', 'cta'], sq: 'How likely are you to buy this product at $19?', r: ['Looks more premium', 'Stands out on the shelf', 'Cleaner design', 'Feels more natural'] },
+    apps: { n: 'Gaming & Apps', ic: '🎮', trait: 'game', budget: 8000, assets: ['icon', 'ad', 'thumb', 'landing', 'name', 'adcopy', 'cta'], sq: 'How interested are you in this new game concept?', r: ['Stands out in the store', 'Looks fun to play', 'Clear at small size', 'Feels high quality'] },
+    biz: { n: 'Business & SaaS', ic: '💼', trait: 'biz', budget: 10000, assets: ['logo', 'name', 'domain', 'slogan', 'ad', 'landing', 'subject', 'adcopy', 'cta'], sq: 'How interested are you in this new service concept?', r: ['More trustworthy', 'Easier to remember', 'Looks more modern', 'Fits the industry'] },
+    pub: { n: 'Publishing', ic: '📚', trait: 'gen', budget: 4000, assets: ['cover', 'thumb', 'landing', 'name', 'slogan', 'subject', 'cta'], sq: 'How interested are you in this book idea?', r: ['Grabs attention fast', 'Makes me curious', 'Looks professional', 'Clear genre signal'] }
   };
   var IND_ORDER = ['ecom', 'apps', 'biz', 'pub'];
   var ASSETS = {
     logo: { n: 'Logo', art: 'logo', q: 'Which logo feels more trustworthy?', a: 'Blue shield mark', b: 'Orange spark mark' },
     slogan: { n: 'Slogan / headline', copy: 1, q: 'Which slogan sounds more convincing?', a: 'Wake up to better.', b: 'Small batch, big mornings.' },
     name: { n: 'Brand / business name', copy: 1, q: 'Which brand name sounds better?', a: 'Zorvo', b: 'Lumeo' },
+    landing: { n: 'Landing page', art: 'ui', q: 'Which landing page would make you more likely to sign up?', a: 'Headline first', b: 'Image first' },
     subject: { n: 'Email subject line', copy: 1, q: 'Which subject line would make you open this email?', a: 'Your cart is waiting for you', b: '20% off ends tonight' },
     adcopy: { n: 'Ad copy', copy: 1, q: 'Which ad text would make you click?', a: 'Fresh coffee, delivered weekly', b: 'Never run out of great coffee' },
     cta: { n: 'Button text (CTA)', copy: 1, q: 'Which button text would you click?', a: 'Get started free', b: 'Try it now' },
@@ -612,12 +613,13 @@
     name: { n: 'Brand name test', ic: '✍️', d: 'Which name works best?', asset: 'name', vis: false, names: ['Zorvo', 'Lumeo', 'Pelto'], q: 'Which brand name do you prefer?' },
     slogan: { n: 'Slogan test', ic: '💬', d: 'Which message convinces more?', asset: 'slogan', vis: false, names: ['Wake up to better.', 'Small batch, big mornings.'], q: 'Which slogan sounds more convincing?' },
     ad: { n: 'Ad test', ic: '📣', d: 'Which ad would people click?', asset: 'ad', vis: true, names: ['Dark + headline', 'Product + discount'], q: 'Which ad would make you more likely to click on it?' },
+    landing: { n: 'Landing page', ic: '🖥️', d: 'Which page converts more visitors?', asset: 'landing', vis: true, names: ['Headline first', 'Image first'], q: 'Which landing page would make you more likely to sign up?' },
     subject: { n: 'Email subject line', ic: '✉️', d: 'Which subject gets opened?', asset: 'subject', vis: false, names: ['Your cart is waiting for you', '20% off ends tonight'], q: 'Which subject line would make you open this email?' },
     adcopy: { n: 'Ad copy', ic: '📝', d: 'Which ad text gets the click?', asset: 'adcopy', vis: false, names: ['Fresh coffee, delivered weekly', 'Never run out of great coffee'], q: 'Which ad text would make you click?' },
     cta: { n: 'Button text (CTA)', ic: '👆', d: 'Which button text converts?', asset: 'cta', vis: false, names: ['Get started free', 'Try it now'], q: 'Which button text would you click?' },
     compete: { n: 'Compare with competitors', ic: '⚔️', d: 'Your product vs rivals: what would people choose?', asset: '', vis: true, names: ['Your product', 'Competitor A', 'Competitor B'], q: '' }
   };
-  var FORDER = ['logo', 'name', 'slogan', 'subject', 'adcopy', 'cta', 'ad', 'compete'];
+  var FORDER = ['logo', 'name', 'slogan', 'subject', 'adcopy', 'cta', 'ad', 'landing', 'compete'];
   var COMPETE_Q = { ecom: 'When shopping online, which product would you be more likely to buy?', apps: 'Which game would you be more likely to download?', biz: 'Which service would you choose for your business?', pub: 'Which book would you pick up first?' };
   var COMPETE_ASSET = { ecom: 'product', apps: 'icon', biz: 'logo', pub: 'cover' };
   var FMK = [['t1', 'Tier 1', 'USA, UK, Germany, Canada'], ['t2', 'Tier 2', 'France, Spain, Japan'], ['t3', 'Tier 3', 'Brazil, India, Poland, Serbia'], ['glob', 'All Markets', 'Mixed, 150+ countries']];
@@ -684,6 +686,12 @@
     ads: { label: '📣 Ads & video', items: [
       { t: 'Display ad test', type: 'compete', ind: 'ecom', d: 'Which ad would people click?', s: { rt: 'prem', nopt: 3, asset: 'ad', q: 'Which ad would make you more likely to click on it, and why?', a: 'Dark + headline', b: 'Product + discount', c: 'Free delivery', img: {} }, sh: [12, 59, 29], v: 100 },
       { t: 'YouTube thumbnail test', type: 'compete', ind: 'pub', d: 'Which thumbnail gets the click?', s: { rt: 'std', nopt: 2, asset: 'thumb', q: 'Which thumbnail would make you more likely to click on the YouTube video?', a: 'Play button', b: 'Face and text', img: {} }, sh: [47, 53], v: 30 }] },
+    land: { label: '🖥️ Landing pages', items: [
+      { t: 'Landing page test', type: 'landing', ind: 'biz', d: 'Which page would make visitors sign up?', s: { rt: 'std', nopt: 2, asset: 'landing', q: 'Which landing page would make you more likely to sign up?', a: 'Headline first', b: 'Image first', img: {} }, sh: [38, 62], v: 100 }] },
+    other: { label: '✨ Others', items: [
+      { t: 'Email subject line test', type: 'subject', ind: 'ecom', d: 'Which subject line gets the email opened?', s: { rt: 'std', nopt: 2, asset: 'subject', q: 'Which subject line would make you open this email?', a: 'Your cart is waiting for you', b: '20% off ends tonight', img: {} }, sh: [35, 65], v: 100 },
+      { t: 'Ad copy test', type: 'adcopy', ind: 'ecom', d: 'Which ad text gets the click?', s: { rt: 'std', nopt: 2, asset: 'adcopy', q: 'Which ad text would make you click?', a: 'Fresh coffee, delivered weekly', b: 'Never run out of great coffee', img: {} }, sh: [57, 43], v: 100 },
+      { t: 'Button text (CTA) test', type: 'cta', ind: 'biz', d: 'Which button text gets the tap?', s: { rt: 'std', nopt: 2, asset: 'cta', q: 'Which button text would you click?', a: 'Get started free', b: 'Try it now', img: {} }, sh: [61, 39], v: 100 }] },
     game: { label: '🎮 Gaming', items: [
       { t: 'App icon test', type: 'compete', ind: 'apps', d: 'Which store icon wins the install?', s: { rt: 'std', nopt: 2, asset: 'icon', q: 'Which app store icon would make you most likely to download and play this mobile game?', a: 'Purple sword icon', b: 'Green creature icon', img: {} }, sh: [52, 48], v: 100 }] }
   };
@@ -697,9 +705,13 @@
     'Slogan test': ['“big mornings” feels energetic', 'it hints at small-batch quality', 'it is short and easy to remember'],
     'Display ad test': ['the discount is clear at a glance', 'the product photo is large and sharp', 'the button is easy to spot'],
     'YouTube thumbnail test': ['the face grabs attention', 'the big text is readable on a phone', 'it shows what the video is about'],
+    'Landing page test': ['the headline is clear right away', 'the button is easy to find', 'it looks trustworthy'],
+    'Email subject line test': ['“tonight” creates urgency', 'the discount is stated up front', 'it is short and easy to read'],
+    'Ad copy test': ['it says what you get in a few words', 'the benefit is easy to understand', 'it sounds friendly, not pushy'],
+    'Button text (CTA) test': ['“free” removes the risk', 'it is short and clear', 'it tells you what happens next'],
     'App icon test': ['the sword reads clearly at small size', 'the purple stands out in the store', 'it looks like an action game']
   };
-  var EX_ORDER = ['ecom', 'logo', 'name', 'ads', 'game'], exKey = 'ecom';
+  var EX_ORDER = ['ecom', 'logo', 'name', 'ads', 'land', 'game', 'other'], exKey = 'ecom';
   function renderExamples() {
     $('#extabs').innerHTML = EX_ORDER.map(function (k) { return '<button type="button" class="soltab' + (k === exKey ? ' on' : '') + '" data-extab="' + k + '">' + EXS[k].label + '</button>'; }).join('');
     $('#expanel').innerHTML = EXS[exKey].items.map(function (it) {
@@ -720,7 +732,7 @@
     }
     var T = FTYPES[F.type], n = F.opts.length, vis = T.vis;
     var optHtml = F.opts.map(function (v, i) {
-      var lab = F.type === 'compete' ? (i === 0 ? 'Your product' : 'Competitor ' + 'ABC'[i - 1]) : F.type === 'logo' ? 'Logo ' + 'AB'[i] : F.type === 'name' ? 'Name ' + (i + 1) : F.type === 'ad' ? 'Ad ' + 'AB'[i] : F.type === 'slogan' ? 'Slogan ' + 'AB'[i] : 'Option ' + 'AB'[i];
+      var lab = F.type === 'compete' ? (i === 0 ? 'Your product' : 'Competitor ' + 'ABC'[i - 1]) : F.type === 'logo' ? 'Logo ' + 'AB'[i] : F.type === 'name' ? 'Name ' + (i + 1) : F.type === 'ad' ? 'Ad ' + 'AB'[i] : F.type === 'slogan' ? 'Slogan ' + 'AB'[i] : F.type === 'landing' ? 'Page ' + 'AB'[i] : 'Option ' + 'AB'[i];
       return '<div class="fopt"><label for="fo' + i + '">' + lab + '</label><input id="fo' + i + '" data-fo="' + i + '" maxlength="60" value="' + esc(v) + '">' + (vis ? '<label class="upl">Or upload your image <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" data-fup="' + i + '"></label>' + (F.img['abcd'[i]] ? '<img class="upimg thumbs" src="' + F.img['abcd'[i]] + '" alt="">' : '') : '') + '</div>';
     }).join('');
     var e = F.err;
