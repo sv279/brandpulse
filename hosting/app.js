@@ -220,7 +220,7 @@
       c('🛒', 'E-Commerce & Packaging', 'Same product, different photos: which one would make you buy?', '3 tests · up to +75 Coins') +
       c('🎮', 'Game Icons & App Art', 'Same game, different icons and screenshots: which makes you download?', '3 tests · up to +75 Coins') +
       c('💬', 'Names, Domains & Headlines', 'Which business name, domain or headline would you pick?', '3 tests · up to +75 Coins') +
-      c('📣', 'Display Ads & YouTube', 'Same offer, different ads and YouTube thumbnails: which gets your click?', '3 tests · up to +75 Coins') +
+      c('📣', 'Ads, Landing Pages & YouTube', 'Same offer, different ads, landing pages and YouTube thumbnails: which wins?', '3 tests · up to +75 Coins') +
       '</div><div class="vtspons">🏢 <b>Live sponsored brand campaigns</b> from the business portal pay 200 to 300 Coins per vote (free brand tests pay 75).</div></section>';
   }
   /* ---------- Shared sections: reviewer expectations, FAQ, About page ---------- */
@@ -624,7 +624,7 @@
 
   /* Today's 4 daily tasks as side-by-side cards (1 column on phones, 2 on tablets, 4 on desktop) */
   function dashTasks(list) {
-    const cm = (k, w) => catN(k) + ' ' + w + ' · +' + catUp(k) + ' Coins', meta = { logo: ['🏷️', 'Logos & Brand Identity', cm('logo', 'Logo Battles')], shop: ['🛒', 'E-Commerce & Packaging', cm('shop', 'Product & Store Tests')], game: ['🎮', 'Game Icons & App Art', cm('game', 'Gaming Tests')], slogan: ['💬', 'Names, Domains & Headlines', cm('slogan', 'Name & Copy Tests')], ads: ['📣', 'Display Ads & YouTube', cm('ads', 'Ad & Video Tests')] };
+    const cm = (k, w) => catN(k) + ' ' + w + ' · +' + catUp(k) + ' Coins', meta = { logo: ['🏷️', 'Logos & Brand Identity', cm('logo', 'Logo Battles')], shop: ['🛒', 'E-Commerce & Packaging', cm('shop', 'Product & Store Tests')], game: ['🎮', 'Game Icons & App Art', cm('game', 'Gaming Tests')], slogan: ['💬', 'Names, Domains & Headlines', cm('slogan', 'Name & Copy Tests')], ads: ['📣', 'Ads, Landing Pages & YouTube', cm('ads', 'Ad & Page Tests')] };
     const bts = brandTests(), bt = bts.length ? bts[bts.length - 1] : null, cards = [], chips = [];
     const chip = n => chips.push('<span class="badge" style="background:#DCFCE7;color:#166534;font-weight:600">✓ ' + n + '</span>');
     if (bt) { if (user.data.daily.brand) chip((bt.plan === 'paid' ? 'Special invitation' : 'Bonus task') + ' (partner brand)'); else cards.push('<div class="dtask"' + (bt.plan === 'paid' ? ' style="border:2px solid #f59e0b;background:#fffbeb"' : '') + '><div class="dt-top"><span class="dt-ic">🏢</span><span class="dt-n" style="width:auto;padding:0 8px">' + 'VERIFIED BRIEF' + '</span></div><b class="dt-t">' + 'E-Commerce Product Packaging Vote' + '</b><div class="small muted" style="margin:2px 0 4px">' + (bt.plan === 'paid' ? 'Blind brand test · Short written reason required' : 'Blind brand test · Written reason optional') + '</div><span class="badge reward dt-r">' + (bt.plan === 'paid' ? 'Paid Reward: ' : 'Reward: ') + '+' + brandPts() + ' Coins</span><button class="btn sm" data-act="duel-start" data-kind="brand">Start Vote →</button></div>'); }
@@ -745,7 +745,7 @@
       way('🛒', 'E-Commerce & Packaging', '3 to 4 product and store tests: 10 to 20 Coins per vote (changes daily), plus a finishing bonus.', 'up to +100') +
       way('🎮', 'Game Icons & App Art', '3 to 4 gaming tests: 10 to 20 Coins per vote (changes daily), plus a finishing bonus.', 'up to +100') +
       way('💬', 'Names, Domains & Headlines', '3 to 4 name and copy tests: 10 to 20 Coins per vote (changes daily), plus a finishing bonus.', 'up to +100') +
-      way('📣', 'Display Ads & YouTube', '3 to 4 ad and video tests: 10 to 20 Coins per vote (changes daily), plus a finishing bonus.', 'up to +100') +
+      way('📣', 'Ads, Landing Pages & YouTube', '3 to 4 ad and video tests: 10 to 20 Coins per vote (changes daily), plus a finishing bonus.', 'up to +100') +
       way('🏆', 'Brand Tournament', '+50 for your pick, plus a result bonus when you come back.', '+50 and more') +
       way('🎁', 'Daily Chest', 'Check in and finish 3 of the 5 test categories.', '+250') +
       way('🎡', 'Daily spin', 'A free spin with a chance for a boost or shield.', 'up to +1,000') +
@@ -805,7 +805,7 @@
       return brand;
     } catch (e) { return ''; }
   }
-  const duelRounds = k => EXTRA[k] ? EXTRA[k] : k === 'brand' ? brandTests().slice(-1).map(b => ({ id: 'bt' + b.id, q: b.q, req: b.plan === 'paid', base: [b.pa, 100 - b.pa], a: IMGOPT(b.imgA, esc(b.brand), esc(b.a)), b: IMGOPT(b.imgB, esc(b.brand), esc(b.b)) })) : isLab(k) ? (a => labIds(k).map(id => a.filter(r => r.id === id)[0]).map(r => PRO0[r.id] ? Object.assign({}, r, { opts: PRO0[r.id]() }) : r))(L6().concat(L6X())) : daySet() === 2 ? SLOGANS_X[1].concat(SLOGANS.slice(0, 1)) : daySet() ? SLOGANS_X[0] : SLOGANS;
+  const duelRounds = k => EXTRA[k] ? EXTRA[k] : k === 'brand' ? brandTests().slice(-1).map(b => ({ id: 'bt' + b.id, q: b.q, req: b.plan === 'paid', base: [b.pa, 100 - b.pa], a: IMGOPT(b.imgA, esc(b.brand), esc(b.a)), b: IMGOPT(b.imgB, esc(b.brand), esc(b.b)) })) : isLab(k) ? (a => labIds(k).map(id => a.filter(r => r.id === id)[0]).map(r => PRO0[r.id] ? Object.assign({}, r, { opts: PRO0[r.id]() }) : r))(L6().concat(L6X(), LAND())) : daySet() === 2 ? SLOGANS_X[1].concat(SLOGANS.slice(0, 1)) : daySet() ? SLOGANS_X[0] : SLOGANS;
   const pageTabs = (cur, items) => '<div class="seg" style="margin-bottom:12px">' + items.map(x => '<button data-act="tab" data-tab="' + x[0] + '" class="' + (cur === x[0] ? 'on' : '') + '">' + x[1] + '</button>').join('') + '</div>';
   function viewLab() {
     const s = ui.duel, dl = user.data.daily;
@@ -1350,10 +1350,31 @@
   function brandPts() { const b = brandTests().slice(-1)[0]; if (b && b.plan !== 'paid') return 75; return b ? 200 + ((String(b.brand).length + String(b.q).length) % 5) * 25 : 200; }
   const catN = k => duelRounds(k).filter(r => !r.check).length, catBonus = k => 5 * catN(k), catUp = k => catN(k) * (votePts(k) + 5);
   /* which tests each category shows on which day (day set = days since registration, rotating through 3 sets) */
-  const DAYSETS = {
+  /* ---------- landing page tests (inside the Ads category): browser-window mockups, fictional brands ---------- */
+  const pLand = o => {
+    const g = pG(o.c1, o.c2, 'd'), sh = pS(), nav = '<rect x="6" y="22" width="108" height="14" fill="#fff"/>' + pT(13, 31.5, 6, 800, '#111827', o.brand, 'start') + '<rect x="78" y="28" width="9" height="2.4" rx="1.2" fill="#cbd5e1"/><rect x="90" y="28" width="9" height="2.4" rx="1.2" fill="#cbd5e1"/><rect x="102" y="26.5" width="9" height="5.5" rx="2.7" fill="' + o.c1 + '"/>';
+    let page = '';
+    if (o.lay === 'text') page = pT(13, 52, 7.4, 800, '#111827', o.h1, 'start') + pT(13, 61, 7.4, 800, o.c1, o.h2, 'start') + pT(13, 70, 5.2, 500, '#64748b', o.sub, 'start') + pBtn(13, 78, 44, 12, o.c1, o.cta, '#fff', 5.8) + '<rect x="72" y="42" width="36" height="62" rx="7" fill="' + g.u + '"/><circle cx="90" cy="64" r="10" fill="#fff" opacity=".85"/><rect x="77" y="82" width="26" height="4" rx="2" fill="#fff" opacity=".7"/><rect x="78" y="90" width="18" height="4" rx="2" fill="#fff" opacity=".5"/>';
+    else if (o.lay === 'hero') page = '<rect x="6" y="36" width="108" height="46" fill="' + g.u + '"/>' + pT(60, 53, 8.6, 800, '#fff', o.h1) + pT(60, 62, 8.6, 800, '#fde68a', o.h2) + pBtn(40, 68, 40, 11, '#fff', o.cta, o.c1, 5.8) + '<rect x="14" y="88" width="28" height="18" rx="3" fill="#e2e8f0"/><rect x="46" y="88" width="28" height="18" rx="3" fill="#e2e8f0"/><rect x="78" y="88" width="28" height="18" rx="3" fill="#e2e8f0"/>' + pT(28, 99, 4.6, 700, '#475569', o.f1) + pT(60, 99, 4.6, 700, '#475569', o.f2) + pT(92, 99, 4.6, 700, '#475569', o.f3);
+    else if (o.lay === 'form') page = pT(60, 51, 8.4, 800, '#111827', o.h1) + pT(60, 60, 8.4, 800, o.c1, o.h2) + pT(60, 69, 5.2, 500, '#64748b', o.sub) + '<rect x="16" y="76" width="58" height="12" rx="6" fill="#fff" stroke="#cbd5e1"/>' + pT(23, 83.6, 5, 500, '#94a3b8', 'Your email', 'start') + pBtn(76, 76, 28, 12, o.c1, o.cta, '#fff', 5.2) + pT(60, 102, 5.2, 700, '#f59e0b', '★★★★★') + pT(60, 108, 4.6, 600, '#64748b', o.proof);
+    else page = pT(13, 50, 8, 800, '#111827', o.h1, 'start') + pT(13, 59, 8, 800, o.c1, o.h2, 'start') + pT(13, 70, 5.4, 600, '#334155', '✓ ' + o.f1, 'start') + pT(13, 78, 5.4, 600, '#334155', '✓ ' + o.f2, 'start') + pT(13, 86, 5.4, 600, '#334155', '✓ ' + o.f3, 'start') + pBtn(13, 93, 44, 12, o.c1, o.cta, '#fff', 5.8) + '<rect x="74" y="46" width="34" height="50" rx="6" fill="#fff" filter="' + sh.u + '" stroke="#e2e8f0"/>' + pT(91, 59, 5.6, 700, '#f59e0b', '★★★★★') + pT(91, 70, 4.6, 600, '#475569', o.q1) + pT(91, 77, 4.6, 600, '#475569', o.q2) + '<circle cx="91" cy="87" r="4.5" fill="' + o.c1 + '"/>' + pT(91, 98, 4.2, 700, '#64748b', o.q3);
+    return pSvg(g.d + sh.d, pBg('#cbd5e1') + '<rect x="6" y="10" width="108" height="102" rx="6" fill="#fff" filter="' + sh.u + '"/><path d="M6 16a6 6 0 0 1 6-6h96a6 6 0 0 1 6 6v6H6z" fill="#e2e8f0"/><circle cx="12" cy="16" r="1.6" fill="#f87171"/><circle cx="17" cy="16" r="1.6" fill="#fbbf24"/><circle cx="22" cy="16" r="1.6" fill="#4ade80"/><rect x="30" y="12.5" width="64" height="7" rx="3.5" fill="#fff"/>' + pT(62, 17.6, 4.6, 600, '#64748b', o.url) + nav + page);
+  };
+  const LAND = () => [
+    { id: 'p1', ind: 'Landing Page Test', q: 'Same fitness app, two landing pages: which one would make you sign up?', req: true,
+      opts: [pLand({ brand: 'Fitly', url: 'fitly.app', c1: '#16a34a', c2: '#065f46', lay: 'text', h1: 'Get fit in', h2: '10 minutes a day', sub: 'Workouts that fit', cta: 'Start free' }), pLand({ brand: 'Fitly', url: 'fitly.app', c1: '#16a34a', c2: '#065f46', lay: 'hero', h1: 'Your 30-day', h2: 'fitness challenge', cta: 'Join free', f1: 'Plans', f2: 'Coaches', f3: 'Progress' })],
+      caps: ['Headline left, app image right', 'Big hero banner, three features'], base: [44, 56], tags: ['Clear Offer', 'Looks Trustworthy', 'Makes Me Curious'],
+      w: 'The full-width hero with a concrete 30-day challenge tells visitors what they get in one glance.', l: 'The split layout is tidy, but the promise is vaguer and the image does not explain the product.', tip: 'Put one clear promise and one button above the fold, and test the headline before the layout.' },
+    { id: 'p2', ind: 'Landing Page Test', q: 'Same coffee subscription, three landing pages: which one would you stay on?', opts: [pLand({ brand: 'Brewly', url: 'brewly.co', c1: '#b45309', c2: '#78350f', lay: 'form', h1: 'Fresh coffee,', h2: 'at your door', sub: 'Join 12,000 coffee lovers', cta: 'Join', proof: '4.8 from 12k reviews' }), pLand({ brand: 'Brewly', url: 'brewly.co', c1: '#b45309', c2: '#78350f', lay: 'proof', h1: 'Great coffee', h2: 'every week', f1: 'Free delivery', f2: 'Skip anytime', f3: 'Roasted this week', cta: 'Get started', q1: 'Best coffee', q2: 'I have had', q3: 'Anna' }), pLand({ brand: 'Brewly', url: 'brewly.co', c1: '#b45309', c2: '#78350f', lay: 'text', h1: 'Small batch,', h2: 'big mornings', sub: 'Roasted weekly', cta: 'Shop now' })],
+      caps: ['Email sign-up, reviews', 'Benefits and a customer quote', 'Headline and product image'], base: [26, 52, 22], tags: ['Looks Trustworthy', 'Clear Offer', 'Easy To Understand'],
+      w: 'Concrete benefits plus a real customer quote build trust before asking for anything.', l: 'An email box with no explanation asks too much too early.', tip: 'Add social proof near the main button and list two or three clear benefits.' },
+    { id: 'p3', ind: 'Landing Page Test', q: 'Same plant delivery brand, two landing pages: which makes you want to order?', opts: [pLand({ brand: 'Plantly', url: 'plantly.shop', c1: '#15803d', c2: '#14532d', lay: 'hero', h1: 'Plants that', h2: 'thrive at home', cta: 'Shop plants', f1: 'Easy care', f2: 'Free pot', f3: '30-day promise' }), pLand({ brand: 'Plantly', url: 'plantly.shop', c1: '#15803d', c2: '#14532d', lay: 'proof', h1: 'Easy plants,', h2: 'delivered', f1: 'Beginner friendly', f2: 'Arrives healthy', f3: '30-day promise', cta: 'Order now', q1: 'Arrived', q2: 'perfect!', q3: 'Tom' })],
+      caps: ['Hero banner, three features', 'Benefits list and a review'], base: [41, 59], tags: ['Looks Trustworthy', 'Clear Offer', 'Eye-Catching'],
+      w: 'Naming the guarantee and showing a real review lowers the fear of ordering plants online.', l: 'The hero looks great but gives less proof that the plants arrive healthy.', tip: 'For first-time buyers, put the guarantee next to the main button.' }
+  ];  const DAYSETS = {
     logo: [['l1', 'l1b', 'check'], ['n1', 'n2', 'l1', 'check'], ['m1', 'm2', 'check']],
     shop: [['l3', 'l9', 'l7'], ['n3', 'n4', 'n5', 'm4'], ['m3', 'm4', 'm5']],
-    ads: [['l2', 'd1', 'y1'], ['n6', 'n7', 'n8'], ['m6', 'm7', 'm8', 'n6']],
+    ads: [['l2', 'p1', 'y1'], ['n6', 'n7', 'p2', 'n8'], ['m6', 'm7', 'p3', 'm8']],
     game: [['l5', 'l8', 'l6'], ['n9', 'n10', 'n11', 'l6'], ['m9', 'm10', 'm11']]
   };
   const daySet = () => dayIdx() % 3;
@@ -1426,7 +1447,7 @@
   const LAB_SECTIONS = {
     logo: { name: 'Logos & Brand Identity', ic: '🏷️', sub: '2 logo battles and a quick quality check', ids: ['l1', 'l1b', 'check'], bonus: 10, up: 40 },
     shop: { name: 'E-Commerce & Packaging', ic: '🛒', sub: '3 quick tests: product photo, packaging, search results', ids: ['l3', 'l9', 'l7'], bonus: 20, up: 65 },
-    ads: { name: 'Display Ads & YouTube', ic: '📣', sub: '3 quick tests: social ad, display ad, YouTube thumbnail', ids: ['l2', 'd1', 'y1'], bonus: 20, up: 65 },
+    ads: { name: 'Ads, Landing Pages & YouTube', ic: '📣', sub: '3 to 4 quick tests: social ad, display ad, landing page, YouTube thumbnail', ids: ['l2', 'd1', 'y1'], bonus: 20, up: 65 },
     game: { name: 'Game Icons & App Art', ic: '🎮', sub: '3 quick tests: store icon, screenshots, art style', ids: ['l5', 'l8', 'l6'], bonus: 20, up: 65 }
   };
   function isLab(k) { return !!LAB_SECTIONS[k]; }
@@ -1442,7 +1463,7 @@
       { id: 'shop', t: 'E-Commerce & Packaging (' + catN('shop') + ' tests)', r: 'up to +' + catUp('shop'), done: dl.shop, go: 'shop' },
       { id: 'game', t: 'Game Icons & App Art (' + catN('game') + ' tests)', r: 'up to +' + catUp('game'), done: dl.game, go: 'game' },
       { id: 'slogan', t: 'Names, Domains & Headlines (' + catN('slogan') + ' tests)', r: 'up to +' + catUp('slogan'), done: dl.slogan, go: 'slogan' },
-      { id: 'ads', t: 'Display Ads & YouTube (' + catN('ads') + ' tests)', r: 'up to +' + catUp('ads'), done: dl.ads, go: 'ads' },
+      { id: 'ads', t: 'Ads, Landing Pages & YouTube (' + catN('ads') + ' tests)', r: 'up to +' + catUp('ads'), done: dl.ads, go: 'ads' },
       { id: 'tourn', t: 'Brand Tournament: pick today\'s finalist', r: '+50', x: '(+ bonus when round closes)', done: dl.tourn, go: 'tourn' }
     ];
   }
