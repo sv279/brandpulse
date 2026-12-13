@@ -96,7 +96,7 @@
   }
   /* Levels = a ladder of trust. XP is the total of all Coins ever earned. Junior shows effort and accuracy (weekly prize draw). Senior = Trusted Reviewer: unlocks the $10 payout and invites to paid work. Elite = Top Researcher: lower payout floor and the best briefs */
   const LEVELS = [
-    { n: 'Junior', ic: '🌱', xp: 0, trust: 0, cash: 20000, usd: 10, mult: 1, perk: 'Prove your effort and accuracy. Weekly Prize Draw and the daily wheel', unlock: 'Prove your effort and accuracy with daily tests. Collect 20,000 Coins to redeem a $10 gift card or virtual Visa, and enter the Weekly Prize Draw.', gets: ['Daily visual matchups, the Daily Chest and the tournament', 'Weekly Prize Draw: 50 winners are drawn every week and win a $6, $10 or $20 gift card (bigger prizes go to fewer winners)', 'Cash-out: a $10 gift card or virtual Visa at 20,000 Coins', 'Daily spin wheel', 'Every honest, accurate vote builds your trust'] },
+    { n: 'Junior', ic: '🌱', xp: 0, trust: 0, cash: 20000, usd: 10, mult: 1, perk: 'Prove your effort and accuracy. Weekly Prize Draw', unlock: 'Prove your effort and accuracy with daily tests. Collect 20,000 Coins to redeem a $10 gift card or virtual Visa, and enter the Weekly Prize Draw.', gets: ['Daily visual matchups, the Daily Chest and the tournament', 'Weekly Prize Draw: 50 winners are drawn every week and win a $6, $10 or $20 gift card (bigger prizes go to fewer winners)', 'Cash-out: a $10 gift card or virtual Visa at 20,000 Coins', 'Every honest, accurate vote builds your trust'] },
     { n: 'Senior', ic: '⭐', xp: 10000, trust: 10, cash: 20000, usd: 10, mult: 1, perk: 'Trusted Reviewer: PayPal and more payout methods, invites to paid work', unlock: 'Become a Trusted Reviewer: build a record of steady, honest activity and pass the attention checks. This unlocks PayPal and more payout methods, and invites to paid work.', gets: ['Trusted Reviewer badge: your honest votes have earned verified trust', 'Surveys unlock on your dashboard, plus more paid invites to reach your payout faster', 'More payout methods unlocked: PayPal and more, from $10 (20,000 Coins), funded by paid client work', 'Invites depend on brand orders. They are not daily and not guaranteed'] },
     { n: 'Elite', ic: '👑', xp: 25000, trust: 10, cash: 10000, usd: 5, mult: 1, perk: 'Top Researcher: ranked briefs and a $5 payout', unlock: 'Become a Top Researcher: reach 25,000 XP, with steady accuracy across several paid rounds (not speed). This unlocks the best briefs and a lower payout floor.', gets: ['Everything from Senior, including the Weekly Prize Draw', 'Top Researcher status: first access to ranked briefs with 3 to 4 options', 'Lower payout floor: $5 voucher at 10,000 Coins, where payout fees allow', 'Selected paid brand tests and tournaments show a cash reward set by the brand, next to your Coins'] }
   ];  function lvlIdx() { const d = user.data; let k = 0; LEVELS.forEach((l, i) => { if ((d.xpTotal || 0) >= l.xp && (d.trust || 0) >= l.trust) k = i; }); return k; }
@@ -287,7 +287,7 @@
   function tierCards() {
     const c = (ic, n, tag, items, need) => '<div class="tcard"><div class="tic">' + ic + '</div><h3>' + n + '</h3><div class="ttag">' + tag + '</div><ul>' + items.map(x => '<li>' + x + '</li>').join('') + '</ul><div class="tneed small muted">' + need + '</div></div>';
     return '<div class="tiers">' +
-      c('🌱', 'Junior', 'Start here · win every week', ['Weekly Prize Draw: 50 winners every Tuesday', 'Daily spin wheel', 'All daily tests, the Daily Chest and the tournament'], 'Gift cards and Visa from 20,000 Coins') +
+      c('🌱', 'Junior', 'Start here · win every week', ['Weekly Prize Draw: 50 winners every Tuesday', 'All daily tests, the Daily Chest and the tournament'], 'Gift cards and Visa from 20,000 Coins') +
       '<span class="tarr" aria-hidden="true">→</span>' +
       c('⭐', 'Senior', '$10 payout at 20,000 Coins', ['Everything from Junior, including the Weekly Prize Draw', 'PayPal, Virtual Visa or eGift', 'Trusted Reviewer: Surveys and more paid invites, not daily or guaranteed'], 'Needs 10,000 XP, steady activity and passed attention checks') +
       '<span class="tarr" aria-hidden="true">→</span>' +
@@ -608,11 +608,11 @@
     const left = Math.max(0, THRESHOLD - d.coins), pct = Math.min(100, d.coins / THRESHOLD * 100), pend = pendingResults();
     const cn = chestN(), dl0 = d.daily;
     const heroBtn = !dl0.checkin ? '<button class="btn" data-act="checkin">☀️ Daily Check-in (+50 Coins)</button>' :
-      chestReady() && !dl0.chest ? '<button class="btn" data-act="chest">🎁 Open Daily Chest (+250 Coins)</button>' :
-      dl0.chest && !dl0.spin ? '<button class="btn" data-act="spin-daily">🎡 Daily Spin unlocked, spin now</button>' :
+      chestReady() && !dl0.chest ? '<button class="btn" data-act="chest">🎁 Open Daily Chest (+' + chestAmt() + ' Coins)</button>' :
+      false ? '<button class="btn" data-act="spin-daily">🎡 Daily Spin unlocked, spin now</button>' :
       nx ? '<button class="btn" data-act="start-next">▶ Start: ' + nx.t + '</button>' : '<button class="btn" data-act="tab" data-tab="rewards">🎁 See your rewards</button>';
     const hero = '<div class="card hero mission"><div class="hero-top">' + ring(cn, 4) + '<div><div class="eyebrow">TODAY\'S MISSION</div><h2>' + (chestReady() ? 'Daily Chest ready! 🎁' : cn + ' of 4 steps to your Daily Chest') + '</h2><div class="muted small">' +
-      (chestReady() ? (dl0.chest ? 'Chest opened. Nice work today!' : 'Open it for +250 Coins and a bonus spin.') : 'Check in and finish any 3 of the 5 test categories below.') + '</div></div></div>' + heroBtn + '<div class="center" style="margin-top:8px"><button class="linkbtn" data-act="tab" data-tab="tasks">🔥 Streak &amp; Chest →</button></div></div>' + (nx ? '' : doneCard());
+      (chestReady() ? (dl0.chest ? 'Chest opened. Nice work today!' : 'Open it for +' + chestAmt() + ' Coins.') : 'Check in and finish any 3 of the 5 test categories below.') + '</div></div></div>' + heroBtn + '<div class="center" style="margin-top:8px"><button class="linkbtn" data-act="tab" data-tab="tasks">🔥 Streak &amp; Chest →</button></div></div>' + (nx ? '' : doneCard());
     const banner = pend.length ? '<div class="card feat"><div class="feat-t"><div class="eyebrow">TOURNAMENT RESULT</div><h2>Your result is ready!</h2><p class="muted">See how the community voted and claim your bonus.</p></div><button class="btn" data-act="tab" data-tab="tourn">🏆 See result</button></div>' :
       '<div class="card feat"><div class="feat-t"><div class="eyebrow">BRAND LAB</div><h2>Which one would you pick?</h2><p class="muted">Choose your favourite brand design in 5 seconds. Your vote helps brands, and you earn Coins.</p></div><button class="btn" data-act="duel-start" data-kind="logo">🧪 Vote now (+100 Coins)</button></div>';
     const tile = (tab, ic, t, s) => '<button class="qtile" data-act="tab" data-tab="' + tab + '"><span class="qic">' + ic + '</span><b>' + t + '</b><small>' + s + '</small></button>';
@@ -696,7 +696,7 @@
   }
   function viewLevels() {
     const d = user.data, li = lvlIdx(), xp = d.xpTotal || 0;
-    const steps = [['☀️', 'Check in every day', 'Keeps your streak alive and pays +50 Coins'], ['🧪', 'Vote in the Brand Lab', 'Test votes pay +15 Coins each, plus a finish bonus. Live brand campaigns pay 200 to 300 Coins per vote (free brand tests pay 75)'], ['🏆', 'Pick a tournament finalist', '+50 Coins now, and a bonus when the result is revealed'], ['🎁', 'Check in and finish 3 of 5 test categories', 'Opens the Daily Chest for +250 Coins']];
+    const steps = [['☀️', 'Check in every day', 'Keeps your streak alive and pays +50 Coins'], ['🧪', 'Vote in the Brand Lab', 'Test votes pay +15 Coins each, plus a finish bonus. Live brand campaigns pay 200 to 300 Coins per vote (free brand tests pay 75)'], ['🏆', 'Pick a tournament finalist', '+50 Coins now, and a bonus when the result is revealed'], ['🎁', 'Check in and finish 3 of 5 test categories', 'Opens the Daily Chest and gives bonus Coins']];
     const cards = LEVELS.map((l, i) => {
       const p = lvlProgress(i), state = i < li ? 'done' : i === li ? 'now' : 'next';
       const days = i ? Math.max(1, Math.ceil(Math.max(0, l.xp - xp) / DAILY_EST)) : 0;
@@ -747,8 +747,7 @@
       way('💬', 'Names, Domains & Headlines', '3 to 4 name and copy tests: 10 to 20 Coins per vote (changes daily), plus a finishing bonus.', 'up to +100') +
       way('📣', 'Ads, Landing Pages & YouTube', '3 to 4 ad and video tests: 10 to 20 Coins per vote (changes daily), plus a finishing bonus.', 'up to +100') +
       way('🏆', 'Brand Tournament', '+50 for your pick, plus a result bonus when you come back.', '+50 and more') +
-      way('🎁', 'Daily Chest', 'Check in and finish 3 of the 5 test categories.', '+250') +
-      way('🎡', 'Daily spin', 'A free spin with a chance for a boost or shield.', 'up to +1,000') +
+      way('🎁', 'Daily Chest', 'Check in and finish 3 of the 5 test categories.', '+50 to +250') +
       '<button class="btn" data-act="tab" data-tab="home" style="margin-top:12px">📋 Go to today\'s tests</button></div>' +
       '<div class="card"><h3>Tips</h3>' +
       '<div class="tip"><b>🔥 Keep your streak.</b><span class="small muted"> A longer streak raises your multiplier, up to 2x.</span></div>' +
@@ -1491,8 +1490,8 @@
   }
   function viewTasks() {
     const dl = user.data.daily, cn = chestN();
-    const chest = chestReady() ? (dl.chest ? '<span class="badge ok">Chest opened ✓</span>' : '<button class="btn" data-act="chest">🎁 Open Daily Chest (+250 Coins)</button>') : '<span class="muted small">Check in and finish any 3 of the 5 test categories to unlock the Daily Chest (+250 Coins) and a bonus spin.</span>';
-    const spin = dl.chest ? (dl.spin ? '<p class="muted small" style="margin-top:10px">Daily Spin used. Come back tomorrow!</p>' : '<button class="btn ghost" style="margin-top:10px" data-act="spin-daily">🎡 Daily Spin unlocked, spin now</button>') : '';
+    const chest = chestReady() ? (dl.chest ? '<span class="badge ok">Chest opened ✓</span>' : '<button class="btn" data-act="chest">🎁 Open Daily Chest (+' + chestAmt() + ' Coins)</button>') : '<span class="muted small">Check in and finish any 3 of the 5 test categories to unlock the Daily Chest (+' + chestAmt() + ' Coins).</span>';
+    const spin = '';
     return '<div class="pagehead"><h2>🔥 Streak &amp; Chest</h2><p class="muted">Your daily bonuses. Do today\'s tests on the Dashboard, then come back here to open your Chest.</p></div>' +
       '<div class="card hl"><b>🎁 Daily Chest</b><div class="small muted" style="margin:4px 0 8px">' + cn + ' of 4 steps done: check in and finish any 3 of the 5 test categories.</div><div class="bar"><i style="width:' + (cn * 25) + '%"></i></div><div style="margin-top:12px">' + chest + spin + '</div>' +
       (chestReady() ? '' : '<button class="btn sec" data-act="tab" data-tab="home" style="margin-top:12px">Go to today\'s tests →</button>') + '</div>' + streakLadder();
@@ -1599,7 +1598,7 @@
       row('How to reach', ['Start here', '10,000 XP + steady activity', '25,000 XP + steady accuracy']) +
       row('Weekly Prize Draw: Coins to earn', ['1,500 Coins (about 3 active days)', '1,000 Coins (about 2 active days)', '500 Coins (about 1 active day)']) +
       row('Cash-out', ['Gift cards and Visa, $10 at 20,000 Coins', 'Plus PayPal and more, $10 at 20,000 Coins', '$5 at 10,000 Coins, where payout fees allow']) +
-      row('Perks', ['Daily tasks, spin wheel and the Weekly Prize Draw', 'Trusted Reviewer: PayPal and more, plus invites to paid work (not guaranteed)', 'Top Researcher: ranked briefs and a lower payout floor']) + '</table>' +
+      row('Perks', ['Daily tasks and the Weekly Prize Draw', 'Trusted Reviewer: PayPal and more, plus invites to paid work (not guaranteed)', 'Top Researcher: ranked briefs and a lower payout floor']) + '</table>' +
       '<div class="hintbox" style="margin:10px 0 0"><b>Active Weekly Rule:</b> <span>Every level must reach its weekly Coin goal to qualify for the Weekly Prize Draw. Inactive accounts never enter the weekly pool.</span></div></div>';
   }
   function poolOwnerPanel() {
@@ -2194,7 +2193,7 @@
   };
 
   A.checkin = () => { checkIn(); render(); };
-  A.chest = () => { const d = user.data; if (d.daily.chest) return; d.daily.chest = true; award(250, 'Daily Chest'); render(); };
+  function chestAmt() { return dayIdx() === 0 ? 50 : 250; } A.chest = () => { const d = user.data; if (d.daily.chest) return; d.daily.chest = true; d.daily.spin = true; award(chestAmt(), 'Daily Chest'); render(); if (tasksList().some(x => !x.done)) A['start-next'](); };
   A['spin-daily'] = () => { if (!user.data.daily.spin) openWheel('daily'); };
   A['wheel-spin'] = () => {
     const w = ui.wheel; if (!w || w.busy || w.spun) return; w.busy = true;
@@ -3405,7 +3404,7 @@
     ["Senior", "Senior", "Senior", "Senior", "Sênior", "Senior"],
     ["Elite", "Elite", "Elite", "Élite", "Elite", "Élite"],
     ["Starting level", "Početni nivo", "Startlevel", "Nivel inicial", "Nível inicial", "Niveau de départ"],
-    ["Weekly Prize Draw and the daily wheel", "Nedeljno izvlačenje od $500 i dnevni točak", "Wöchentliche $500-Verlosung und das tägliche Glücksrad", "Sorteo semanal de $500 y la ruleta diaria", "Sorteio semanal de $500 e a roleta diária", "Tirage hebdomadaire de 500 $ et la roue quotidienne"],
+    ["Weekly Prize Draw", "Nedeljno izvlačenje od $500 i dnevni točak", "Wöchentliche $500-Verlosung und das tägliche Glücksrad", "Sorteo semanal de $500 y la ruleta diaria", "Sorteio semanal de $500 e a roleta diária", "Tirage hebdomadaire de 500 $ et la roue quotidienne"],
     ["Unlocks $10 vouchers", "Otključava vaučere od $10", "Schaltet $10-Gutscheine frei", "Desbloquea vales de $10", "Desbloqueia vales de $10", "Débloque les bons de 10 $"],
     ["$5 vouchers, 1.2x Coins and priority brand tests", "Vaučeri od $5, 1.2x novčića i prioritetni testovi brendova", "$5-Gutscheine, 1,2x Münzen und bevorzugte Markentests", "Vales de $5, 1,2x monedas y pruebas de marca prioritarias", "Vales de $5, 1,2x moedas e testes de marca prioritários", "Bons de 5 $, 1,2x pièces et tests de marque prioritaires"],
     ["Starting level", "Početni nivo", "Startlevel", "Nivel inicial", "Nível inicial", "Niveau de départ"],
