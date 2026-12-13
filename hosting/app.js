@@ -1530,7 +1530,7 @@ function brandPts() { const b = brandTests().slice(-1)[0]; if (b && b.plan !== '
   const geoRate = c => GEO[c] || 0.5;
   const tierOf = c => geoRate(c) === 1 ? 'Tier 1' : geoRate(c) === 0.7 ? 'Tier 2' : 'Tier 3';
   /* Weekly rounds start every Tuesday. To unlock entries, a player earns a low number of Coins in the current round (about two active days). Entries still cost Coins, and XP never goes down. */
-  const QUAL = [1500, 1000, 500];   /* Coins to earn in the weekly round, by level: Junior, Senior, Elite */
+  const QUAL = [1500, 1500, 1500];   /* Coins to earn (and spend on the first entry) in the weekly round: the same for every level */
   const qualAmt = () => QUAL[lvlIdx()] || QUAL[0];
   /* A weekly round ends on Tuesday 20:00 UTC (the draw), and the next round starts right after */
   const DAY_MS = 86400000, nowMs = () => Date.now() + (user.data.dayOffset || 0) * DAY_MS;
@@ -1570,7 +1570,7 @@ function brandPts() { const b = brandTests().slice(-1)[0]; if (b && b.plan !== '
     return '<div class="card hl">🎟️ ' + body + '</div>';
   }
   function qualifyBar() {
-    const Q = qualAmt(), earned = (user.data.drop && user.data.drop.earned) || 0, ent = entriesNow(), hint = ['Earn Coins from your daily tasks. About 3 active days are enough.', 'Earn Coins from your daily tasks. About two active days are enough.', 'Earn Coins from your daily tasks. About one active day is enough.'][lvlIdx()] || '';
+    const Q = qualAmt(), earned = (user.data.drop && user.data.drop.earned) || 0, ent = entriesNow(), hint = 'Earn Coins from your daily tasks. About 3 active days are enough.';
     const bar = (a, b) => '<div class="bar"><i style="width:' + Math.min(100, a / b * 100) + '%"></i></div>';
     const e2 = Math.max(0, Math.min(EXTRA2, earned - Q));
     const big = '<div class="cdstrip" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#fff4d6,#ffe3b0);border:1px solid #f3c969;border-radius:12px;padding:10px 12px;margin:0 0 10px"><div><div class="small" style="color:#7a5200"><b>⏳ Weekly draw closes in</b></div><div class="cd-big" style="font-size:24px;font-weight:800;color:#5a3b00" data-keep>' + countdown() + '</div></div><div class="small" style="text-align:right;color:#7a5200">Draw: Tue 20:00 UTC<br>🏆 50 winners · $500 prizes</div></div>';
@@ -1604,7 +1604,7 @@ function brandPts() { const b = brandTests().slice(-1)[0]; if (b && b.plan !== '
     return '<div class="card"><span class="badge">COMPARE LEVELS</span><h2 style="margin-top:8px">What each level gets</h2>' +
       '<table class="tbl"><tr><th></th><th data-keep>🌱 Junior</th><th data-keep>⭐ Senior</th><th data-keep>👑 Elite</th></tr>' +
       row('How to reach', ['Start here', '10,000 XP + steady activity', '25,000 XP + steady accuracy']) +
-      row('Weekly Prize Draw: Coins to earn', ['1,500 Coins (about 3 active days)', '1,000 Coins (about 2 active days)', '500 Coins (about 1 active day)']) +
+      row('Weekly Prize Draw: Coins to earn', ['1,500 Coins (about 3 active days)', '1,500 Coins (about 3 active days)', '1,500 Coins (about 3 active days)']) +
       row('Cash-out', ['Gift cards and Visa, $10 at 20,000 Coins', 'Plus PayPal and more, $10 at 20,000 Coins', '$5 at 10,000 Coins, where payout fees allow']) +
       row('Perks', ['Daily tasks and the Weekly Prize Draw', 'Trusted Reviewer: PayPal and more, plus invites to paid work (not guaranteed)', 'Top Researcher: ranked briefs and a lower payout floor']) + '</table>' +
       '<div class="hintbox" style="margin:10px 0 0"><b>Active Weekly Rule:</b> <span>Every level must reach its weekly Coin goal to qualify for the Weekly Prize Draw. Inactive accounts never enter the weekly pool.</span></div></div>';
