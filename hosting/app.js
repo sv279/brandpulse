@@ -696,7 +696,7 @@
   }
   function viewLevels() {
     const d = user.data, li = lvlIdx(), xp = d.xpTotal || 0;
-    const steps = [['☀️', 'Check in every day', 'Keeps your streak alive and pays +50 Coins'], ['🧪', 'Vote in the Brand Lab', 'Test votes pay +15 Coins each, plus a finish bonus. Live brand campaigns pay 200 to 300 Coins per vote (free brand tests pay 75)'], ['🏆', 'Pick a tournament finalist', '+50 Coins now, and a bonus when the result is revealed'], ['🎁', 'Check in and finish 3 of 5 test categories', 'Opens the Daily Chest and gives bonus Coins']];
+    const steps = [['☀️', 'Check in every day', 'Keeps your streak alive and pays +50 Coins'], ['🧪', 'Vote in the Brand Lab', 'Test votes pay +15 Coins each, plus a finish bonus. Live brand campaigns pay 200 to 300 Coins per vote (free brand tests pay 75)'], ['🏆', 'Pick a tournament finalist', '+50 Coins now, and a bonus when the result is revealed'], ['🎁', 'Check in and finish 3 of 5 test categories', 'Opens the Daily Chest (+50 Coins)']];
     const cards = LEVELS.map((l, i) => {
       const p = lvlProgress(i), state = i < li ? 'done' : i === li ? 'now' : 'next';
       const days = i ? Math.max(1, Math.ceil(Math.max(0, l.xp - xp) / DAILY_EST)) : 0;
@@ -747,7 +747,7 @@
       way('💬', 'Names, Domains & Headlines', '3 to 4 name and copy tests: 10 to 20 Coins per vote (changes daily), plus a finishing bonus.', 'up to +100') +
       way('📣', 'Ads, Landing Pages & YouTube', '3 to 4 ad and video tests: 10 to 20 Coins per vote (changes daily), plus a finishing bonus.', 'up to +100') +
       way('🏆', 'Brand Tournament', '+50 for your pick, plus a result bonus when you come back.', '+50 and more') +
-      way('🎁', 'Daily Chest', 'Check in and finish 3 of the 5 test categories.', '+50 to +250') +
+      way('🎁', 'Daily Chest', 'Check in and finish 3 of the 5 test categories.', '+50') +
       '<button class="btn" data-act="tab" data-tab="home" style="margin-top:12px">📋 Go to today\'s tests</button></div>' +
       '<div class="card"><h3>Tips</h3>' +
       '<div class="tip"><b>🔥 Keep your streak.</b><span class="small muted"> A longer streak raises your multiplier, up to 2x.</span></div>' +
@@ -2193,7 +2193,7 @@
   };
 
   A.checkin = () => { checkIn(); render(); };
-  function chestAmt() { return dayIdx() === 0 ? 50 : 250; } A.chest = () => { const d = user.data; if (d.daily.chest) return; d.daily.chest = true; d.daily.spin = true; award(chestAmt(), 'Daily Chest'); render(); if (tasksList().some(x => !x.done)) A['start-next'](); };
+  function chestAmt() { return 50; } A.chest = () => { const d = user.data; if (d.daily.chest) return; d.daily.chest = true; d.daily.spin = true; award(chestAmt(), 'Daily Chest'); render(); if (tasksList().some(x => !x.done)) A['start-next'](); };
   A['spin-daily'] = () => { if (!user.data.daily.spin) openWheel('daily'); };
   A['wheel-spin'] = () => {
     const w = ui.wheel; if (!w || w.busy || w.spun) return; w.busy = true;
