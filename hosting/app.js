@@ -500,7 +500,7 @@
     const hdr = '<header class="hdr"><div class="hdr-row"><button class="hdr-user" data-act="tab" data-tab="profile" aria-label="Profile" title="Profile"><div class="avatar">' + flag(user.country) + '</div><b>' + esc(user.username) + '</b></button><div class="hdr-actions">' +
       '<button class="icon-btn" data-act="ads-toggle" aria-label="Sponsored links ' + (adsOn() ? 'on' : 'off') + '" title="Sponsored links: ' + (adsOn() ? 'on, click to hide' : 'off, click to show') + '">' + (adsOn() ? '📢' : '🔕') + '</button>' + '<button class="icon-btn" data-act="sound" aria-label="' + (soundOn ? 'Sound on' : 'Sound off') + '" title="' + (soundOn ? 'Sound on' : 'Sound off') + '">' + (soundOn ? '🔊' : '🔇') + '</button>' +
       '<a class="pill" href="#business-model" title="Business &amp; Ad Model">📊 <span class="lbl">Business &amp; Ad Model</span></a></div><button class="burger" data-act="menu" aria-label="Menu">☰</button></div>' +
-      '<div class="chips"><button class="chip coin clk" data-act="tab" data-tab="rewards">🪙 ' + fmt(d.coins) + ' Coins</button><button class="chip clk" data-act="tab" data-tab="pay">💳 Pay Options</button><button class="chip lvlchip" data-act="tab" data-tab="levels">' + lvl().ic + ' <span>' + lvl().n + '</span></button>' + entryPill(true) + '</div></header>';
+      '<div class="chips"><button class="chip coin clk" data-act="' + (lvlIdx() >= 1 ? 'cur-toggle" title="Tap to switch between Coins and dollars' : 'tab" data-tab="rewards') + '">' + coinChip() + '</button><button class="chip clk" data-act="tab" data-tab="pay">💳 Pay Options</button><button class="chip lvlchip" data-act="tab" data-tab="levels">' + lvl().ic + ' <span>' + lvl().n + '</span></button>' + entryPill(true) + '</div></header>';
     let body = { home: viewDash, levels: viewLevels, earn: () => pageTabs('earn', [['earn', '💡 Ways to earn'], ['tasks', '🔥 Streak & Chest']]) + viewEarn(), lab: () => (ui.duel ? '' : pageTabs('lab', [['lab', '🧪 Brand tests'], ['invites', '📋 Surveys & Invitations']])) + viewLab(), tourn: viewTourn, tasks: () => pageTabs('tasks', [['earn', '💡 Ways to earn'], ['tasks', '🔥 Streak & Chest']]) + viewTasks(), rewards: viewRewards, pay: viewPay, invites: () => (ui.inv ? '' : pageTabs('invites', [['lab', '🧪 Brand tests'], ['invites', '📋 Surveys & Invitations']])) + viewInvites(), board: viewBoard, profile: viewProfile }[ui.tab]();
     if (adsOn() && ['home', 'invites', 'tasks'].indexOf(ui.tab) < 0 && !ui.duel) body = (['levels', 'board', 'earn', 'rewards', 'pay', 'profile'].indexOf(ui.tab) > -1 ? sponsoredSlot('top') : '') + body + sponsoredLinks();
     const nav = '<nav class="nav" aria-label="Main">' + TABS.filter(t => ['home', 'tourn', 'levels', 'rewards'].indexOf(t[0]) > -1).map(t => '<button data-act="tab" data-tab="' + t[0] + '" class="' + (ui.tab === t[0] ? 'on' : '') + '"><span class="ic">' + icon(t[0]) + '</span>' + t[2] + '</button>').join('') + '</nav>';
@@ -627,7 +627,7 @@
     const cm = (k, w) => catN(k) + ' ' + w + ' · +' + catUp(k) + ' Coins', meta = { logo: ['🏷️', 'Logos & Brand Identity', cm('logo', 'Logo Battles')], shop: ['🛒', 'E-Commerce & Packaging', cm('shop', 'Product & Store Tests')], game: ['🎮', 'Game Icons & App Art', cm('game', 'Gaming Tests')], slogan: ['💬', 'Names, Domains & Headlines', cm('slogan', 'Name & Copy Tests')], ads: ['📣', 'Ads, Landing Pages & YouTube', cm('ads', 'Ad & Page Tests')] };
     const bts = brandTests(), bt = bts.length ? bts[bts.length - 1] : null, cards = [], chips = [];
     const chip = n => chips.push('<span class="badge" style="background:#DCFCE7;color:#166534;font-weight:600">✓ ' + n + '</span>');
-    if (bt) { if (user.data.daily.brand) chip((bt.plan === 'paid' ? 'Special invitation' : 'Bonus task') + ' (partner brand)'); else cards.push('<div class="dtask"' + (bt.plan === 'paid' ? ' style="border:2px solid #f59e0b;background:#fffbeb"' : '') + '><div class="dt-top"><span class="dt-ic">🏢</span><span class="dt-n" style="width:auto;padding:0 8px">' + 'VERIFIED BRIEF' + '</span></div><b class="dt-t">' + 'E-Commerce Product Packaging Vote' + '</b><div class="small muted" style="margin:2px 0 4px">' + (bt.plan === 'paid' ? 'Blind brand test · Short written reason required' : 'Blind brand test · Written reason optional') + '</div><span class="badge reward dt-r">' + (bt.plan === 'paid' ? 'Paid Reward: ' : 'Reward: ') + '+' + brandPts() + ' Coins</span><button class="btn sm" data-act="duel-start" data-kind="brand">Start Vote →</button></div>'); }
+    if (bt) { if (user.data.daily.brand) chip((bt.plan === 'paid' ? 'Special invitation' : 'Bonus task') + ' (partner brand)'); else cards.push('<div class="dtask"' + (bt.plan === 'paid' ? ' style="border:2px solid #f59e0b;background:#fffbeb"' : '') + '><div class="dt-top"><span class="dt-ic">🏢</span><span class="dt-n" style="width:auto;padding:0 8px">' + 'VERIFIED BRIEF' + '</span></div><b class="dt-t">' + 'E-Commerce Product Packaging Vote' + '</b><div class="small muted" style="margin:2px 0 4px">' + (bt.plan === 'paid' ? 'Blind brand test · Short written reason required' : 'Blind brand test · Written reason optional') + '</div><span class="badge reward dt-r">' + (bt.plan === 'paid' ? 'Paid Reward: ' + toUsd(brandPts()) + ' (' + brandPts() + ' Coins)' : 'Reward: +' + brandPts() + ' Coins') + '</span><button class="btn sm" data-act="duel-start" data-kind="brand">Start Vote →</button></div>'); }
     list.filter(t => meta[t.id]).forEach((t, i) => {
       const m = meta[t.id];
       if (t.done) return chip(m[1]);
@@ -640,7 +640,7 @@
   function dashSurveys() {
     const d = user.data, li = lvlIdx(), inv = d.inv || (d.inv = { done: [] }), L1 = LEVELS[1];
     const tile = x => { const done = inv.done.includes(x.id), ok = li >= 1;
-      return '<div class="dtask' + (done ? ' done' : '') + '" style="' + (ok ? '' : 'background:#6b7280;color:#fff') + '"><div class="dt-top"><span class="dt-ic">' + (ok ? x.ic : '🔒') + '</span></div><b class="dt-t"' + (ok ? '' : ' style="color:#fff"') + '>' + (ok ? x.ttl : 'Paid invitation') + '</b>' + (ok ? '<span class="badge reward dt-r" data-keep>+' + fmt(invEst(x)) + ' Coins</span>' : '') +
+      return '<div class="dtask' + (done ? ' done' : '') + '" style="' + (ok ? '' : 'background:#6b7280;color:#fff') + '"><div class="dt-top"><span class="dt-ic">' + (ok ? x.ic : '🔒') + '</span></div><b class="dt-t"' + (ok ? '' : ' style="color:#fff"') + '>' + (ok ? x.ttl : 'Paid invitation') + '</b>' + (ok ? '<span class="badge reward dt-r" data-keep>' + invLabel(x) + '</span>' : '') +
         (done ? '<span class="dt-done">Done ✓</span>' : ok ? '<button class="btn sm" data-act="inv-start" data-id="' + x.id + '">Open →</button>' : '<button class="btn sm" data-act="tab" data-tab="levels">Unlock</button>') + '</div>'; };
     if (li < 1) {
       const xp = d.xpTotal || 0, pct = Math.min(100, Math.floor(xp / L1.xp * 100)), tr = Math.min(1, (d.trust || 0) / (L1.trust || 1)), tw = tr >= 1 ? 'Trusted' : tr >= 0.7 ? 'Almost there' : tr >= 0.3 ? 'Growing' : 'Building';
@@ -1346,7 +1346,11 @@
   ];
   /* coins rotate every day: each category pays 10, 15 or 20 per vote (plus 5 per test for finishing); a live brand test pays 200 to 300 */
   const votePts = k => [15, 20, 10][(dayIdx() + ['logo', 'shop', 'ads', 'game', 'slogan'].indexOf(k)) % 3];
-  function brandPts() { const b = brandTests().slice(-1)[0]; if (b && b.plan !== 'paid') return 75; return b ? 200 + ((String(b.brand).length + String(b.q).length) % 5) * 25 : 200; }
+  const CPD = 2000; /* Coins per US dollar: 20,000 Coins = $10 */
+function toUsd(c) { return '$' + (c / CPD).toFixed(2); }
+function invLabel(x) { const c = invEst(x); return toUsd(c) + ' (' + fmt(c) + ' Coins)'; }
+function coinChip() { const c = user.data.coins; if (lvlIdx() < 1) return '🪙 ' + fmt(c) + ' Coins'; return (user.data.showUsd ? '💵 ' + toUsd(c) : '🪙 ' + fmt(c) + ' Coins') + ' ⇄'; }
+function brandPts() { const b = brandTests().slice(-1)[0]; if (b && b.plan !== 'paid') return 75; return b ? 200 + ((String(b.brand).length + String(b.q).length) % 5) * 25 : 200; }
   const catN = k => duelRounds(k).filter(r => !r.check).length, catBonus = k => 5 * catN(k), catUp = k => catN(k) * (votePts(k) + 5);
   /* which tests each category shows on which day (day set = days since registration, rotating through 3 sets) */
   /* ---------- landing page tests (inside the Ads category): browser-window mockups, fictional brands ---------- */
@@ -1671,7 +1675,7 @@
         '<div class="small muted">Question ' + (i + 1) + ' of ' + cur.q.length + '</div><h3 style="margin:6px 0 12px">' + q.t + '</h3>' + q.o.map((o, k) => '<button class="btn sec wide" style="margin-bottom:8px" data-act="inv-ans" data-o="' + k + '">' + o + '</button>').join('') + '</div>';
     }
     const open = INVITES.filter(x => !inv.done.includes(x.id)), done = INVITES.filter(x => inv.done.includes(x.id));
-    const card = (x, ok) => '<div class="paycard ' + (ok ? 'standard' : 'locked') + '"><div class="pay-top"><span class="pay-ic">' + x.ic + '</span><span class="pay-badge">' + (ok ? 'New' : 'Done') + '</span></div><b class="pay-name">' + x.ttl + '</b><div class="small muted">' + x.kind + ' · about ' + x.min + ' min</div><div class="pay-amt" data-keep>+' + fmt(invEst(x)) + ' Coins · about $' + (invEst(x) * 10 / THRESHOLD).toFixed(2) + '</div>' +
+    const card = (x, ok) => '<div class="paycard ' + (ok ? 'standard' : 'locked') + '"><div class="pay-top"><span class="pay-ic">' + x.ic + '</span><span class="pay-badge">' + (ok ? 'New' : 'Done') + '</span></div><b class="pay-name">' + x.ttl + '</b><div class="small muted">' + x.kind + ' · about ' + x.min + ' min</div><div class="pay-amt" data-keep>' + invLabel(x) + '</div>' +
       (ok ? '<button class="btn sm" data-act="inv-start" data-id="' + x.id + '">Start</button>' : '<div class="pay-chip">✅ Completed</div>') + '</div>';
     return head + '<div class="card"><b>✅ You are a Trusted Reviewer</b><div class="small muted">' + open.length + ' open invitation' + (open.length === 1 ? '' : 's') + '. New ones appear from time to time.</div></div>' +
       (open.length ? '<div class="paygrid">' + open.map(x => card(x, true)).join('') + '</div>' : '<div class="card"><div class="small muted">No open surveys right now. New surveys appear here from time to time.</div></div>') +
@@ -2193,7 +2197,7 @@
   };
 
   A.checkin = () => { checkIn(); render(); };
-  function chestAmt() { return 50; } A.chest = () => { const d = user.data; if (d.daily.chest) return; d.daily.chest = true; d.daily.spin = true; award(chestAmt(), 'Daily Chest'); render(); if (tasksList().some(x => !x.done)) A['start-next'](); };
+  A['cur-toggle'] = () => { user.data.showUsd = !user.data.showUsd; save(); render(); }; function chestAmt() { return 50; } A.chest = () => { const d = user.data; if (d.daily.chest) return; d.daily.chest = true; d.daily.spin = true; award(chestAmt(), 'Daily Chest'); render(); if (tasksList().some(x => !x.done)) A['start-next'](); };
   A['spin-daily'] = () => { if (!user.data.daily.spin) openWheel('daily'); };
   A['wheel-spin'] = () => {
     const w = ui.wheel; if (!w || w.busy || w.spun) return; w.busy = true;
